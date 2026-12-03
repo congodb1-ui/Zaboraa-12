@@ -69,16 +69,13 @@ ${(article.resolutionSteps || [])
   .map(
     (step: KBSolutionStep) =>
       `### Step ${step.stepNumber}: ${step.title}\n${step.description}${
-        step.codeSnippet ? `\n\`\`\`bash\n${step.codeSnippet}\n\`\`\`` : ''
+        step.commandSnippet?.code ? `\n\`\`\`${step.commandSnippet.language || 'bash'}\n${step.commandSnippet.code}\n\`\`\`` : ''
       }`
   )
   .join('\n\n')}
 
 ## Verification & Health Check
 ${article.verificationCheck || 'N/A'}
-
-## Rollback & Failure Recovery Procedure
-${article.rollbackProcedure || 'N/A'}
 `;
     navigator.clipboard.writeText(markdown);
     setCopiedFullRunbook(true);
@@ -95,6 +92,13 @@ ${article.rollbackProcedure || 'N/A'}
   const relatedArticles = rawArticles
     .filter((a) => a.id !== article.id && (a.component === article.component || a.serviceCategory === article.serviceCategory))
     .slice(0, 3);
+
+  const guidanceTarget =
+    article.component.includes('Nutanix') || article.id.startsWith('KB-NC2') || article.id.startsWith('KB-NTX')
+      ? { to: '/nc2-on-azure', anchor: 'NC2 on Azure migration architecture' }
+      : article.serviceCategory === 'Disaster Recovery' || article.component.includes('Site Recovery')
+      ? { to: '/azure-vmware-solution-dr', anchor: 'Azure VMware Solution disaster recovery architecture' }
+      : { to: '/azure-vmware-solution', anchor: 'Azure VMware Solution migration architecture' };
 
   return (
     <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-10">
@@ -125,7 +129,7 @@ ${article.rollbackProcedure || 'N/A'}
             className={`px-2.5 py-1 rounded font-mono text-xs font-semibold ${
               article.severity === 'Critical'
                 ? 'bg-rose-950/80 text-rose-400 border border-rose-800/80'
-                : article.severity === 'Major'
+                : article.severity === 'High'
                 ? 'bg-amber-950/80 text-amber-400 border border-amber-800/80'
                 : 'bg-emerald-950/80 text-emerald-400 border border-emerald-800/80'
             }`}
@@ -252,12 +256,12 @@ ${article.rollbackProcedure || 'N/A'}
                 {step.description}
               </p>
 
-              {step.codeSnippet && (
+              {step.commandSnippet?.code && (
                 <div className="ml-10 rounded-lg overflow-hidden border border-slate-800 bg-slate-950">
                   <div className="flex items-center justify-between px-3 py-1.5 bg-slate-900/90 border-b border-slate-800 text-[11px] font-mono text-slate-400">
-                    <span>CLI / PowerCLI Script</span>
+                    <span>{step.commandSnippet.environment || step.commandSnippet.language || 'CLI / PowerCLI Script'}</span>
                     <button
-                      onClick={() => handleCopyCode(step.codeSnippet!, `step-${idx}`)}
+                      onClick={() => handleCopyCode(step.commandSnippet!.code, `step-${idx}`)}
                       className="flex items-center gap-1 text-slate-300 hover:text-white cursor-pointer"
                     >
                       {copiedSnippetId === `step-${idx}` ? (
@@ -274,7 +278,7 @@ ${article.rollbackProcedure || 'N/A'}
                     </button>
                   </div>
                   <pre className="p-3 text-xs font-mono text-cyan-300 overflow-x-auto whitespace-pre">
-                    <code>{step.codeSnippet}</code>
+                    <code>{step.commandSnippet.code}</code>
                   </pre>
                 </div>
               )}
@@ -283,31 +287,26 @@ ${article.rollbackProcedure || 'N/A'}
         </div>
       </section>
 
-      {/* Verification & Rollback Procedures */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
-        {article.verificationCheck && (
-          <section className="p-5 rounded-xl bg-emerald-950/20 border border-emerald-900/40 space-y-3">
-            <h2 className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4" />
-              <span>Verification & Health Check</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-emerald-200/90 leading-relaxed">
-              {article.verificationCheck}
-            </p>
-          </section>
-        )}
+      {/* Verification Procedure */}
+      {article.verificationCheck && (
+        <section className="p-5 rounded-xl bg-emerald-950/20 border border-emerald-900/40 space-y-3">
+          <h2 className="text-xs font-mono font-semibold text-emerald-400 uppercase tracking-wider flex items-center gap-2">
+            <CheckCircle2 className="w-4 h-4" />
+            <span>Verification & Health Check</span>
+          </h2>
+          <p className="text-xs sm:text-sm text-emerald-200/90 leading-relaxed">
+            {article.verificationCheck}
+          </p>
+        </section>
+      )}
 
-        {article.rollbackProcedure && (
-          <section className="p-5 rounded-xl bg-rose-950/20 border border-rose-900/40 space-y-3">
-            <h2 className="text-xs font-mono font-semibold text-rose-400 uppercase tracking-wider flex items-center gap-2">
-              <AlertTriangle className="w-4 h-4" />
-              <span>Rollback & Recovery Procedure</span>
-            </h2>
-            <p className="text-xs sm:text-sm text-rose-200/90 leading-relaxed">
-              {article.rollbackProcedure}
-            </p>
-          </section>
-        )}
+      {/* Contextual Architecture Guidance Link */}
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to={guidanceTarget.to} className="text-[#22d3ee] hover:underline font-medium">
+          {guidanceTarget.anchor}
+        </Link>
+        .
       </div>
 
       {/* Related Resources & Advisory CTA */}

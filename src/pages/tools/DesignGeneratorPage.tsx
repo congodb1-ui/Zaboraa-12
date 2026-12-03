@@ -36,10 +36,8 @@ import {
   GripVertical,
   Activity,
   Settings2,
-  FolderGit2,
   ChevronDown
 } from 'lucide-react';
-import { GOOGLE_DRIVE_CONFIG } from '../../data/mediaAssets';
 import { useCustomization } from '../../context/CustomizationContext';
 import { useAuth } from '../../context/AuthContext';
 import { supabase } from '../../lib/supabase';
@@ -1021,7 +1019,6 @@ export const DesignGeneratorPage: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const blueprintSectionRef = useRef<HTMLDivElement>(null);
   const wizardStepContainerRef = useRef<HTMLDivElement>(null);
-  const [isSyncedToDrive, setIsSyncedToDrive] = useState<boolean>(false);
 
   const activeFeatureControls = featureControls || {
     exportDossier: true,
@@ -3103,6 +3100,22 @@ export const DesignGeneratorPage: React.FC = () => {
         </div>
       </div>
 
+      <div className="mt-6 rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to="/azure-vmware-solution" className="text-[#22d3ee] hover:underline font-medium">
+          Azure VMware Solution architecture
+        </Link>
+        ,{' '}
+        <Link to="/nc2-on-azure" className="text-[#22d3ee] hover:underline font-medium">
+          NC2 on Azure migration
+        </Link>
+        , or{' '}
+        <Link to="/azure-vmware-solution-dr" className="text-[#22d3ee] hover:underline font-medium">
+          AVS disaster recovery architecture
+        </Link>
+        .
+      </div>
+
       {/* Add Custom Environment Modal */}
       {showAddEnvModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-150">
@@ -3438,20 +3451,6 @@ export const DesignGeneratorPage: React.FC = () => {
               </span>
             </div>
 
-            {/* Google Drive Workspace Repository Bridge */}
-            <div className="p-3.5 rounded-xl bg-slate-950 border border-indigo-500/30 flex items-center justify-between text-xs font-mono">
-              <div className="flex items-center gap-2.5">
-                <FolderGit2 className="w-4 h-4 text-indigo-400 shrink-0" />
-                <div>
-                  <div className="text-white font-semibold">Google Drive Workspace Bridge</div>
-                  <div className="text-[10px] text-slate-400">Architecture Repository: {GOOGLE_DRIVE_CONFIG.folderId}</div>
-                </div>
-              </div>
-              <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 text-[10px]">
-                Active Synced
-              </span>
-            </div>
-
             {/* Actions */}
             <div className="flex items-center justify-end gap-3 pt-2 border-t border-slate-800">
               <button
@@ -3563,18 +3562,6 @@ export const DesignGeneratorPage: React.FC = () => {
 
               <div className="flex items-center gap-3">
                 <button
-                  type="button"
-                  onClick={() => {
-                    setIsSyncedToDrive(true);
-                    setTimeout(() => setIsSyncedToDrive(false), 3000);
-                  }}
-                  className="px-3 py-1.5 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition shadow"
-                  title="Synchronize blueprint to connected cloud workspace"
-                >
-                  <FolderGit2 className="w-3.5 h-3.5" />
-                  <span>{isSyncedToDrive ? '✓ Synced to Cloud Drive' : 'Sync to Cloud Drive'}</span>
-                </button>
-                <button
                   onClick={() => setShow3DModal(false)}
                   className="px-4 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold cursor-pointer"
                 >
@@ -3596,18 +3583,6 @@ export const DesignGeneratorPage: React.FC = () => {
                 <h2 className="text-xl font-bold text-white">{customerName} — Cloud Blueprint Dossier</h2>
               </div>
               <div className="flex items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsSyncedToDrive(true);
-                    setTimeout(() => setIsSyncedToDrive(false), 3000);
-                  }}
-                  className="px-3 py-1.5 rounded-lg bg-indigo-600/80 hover:bg-indigo-600 text-white font-bold text-xs flex items-center gap-1.5 cursor-pointer transition shadow"
-                  title="Synchronize executive blueprint dossier with connected cloud workspace"
-                >
-                  <FolderGit2 className="w-3.5 h-3.5" />
-                  <span>{isSyncedToDrive ? '✓ Dossier Synced to Cloud Drive' : 'Sync to Cloud Drive'}</span>
-                </button>
                 <button
                   onClick={() => window.print()}
                   className="px-3 py-1.5 rounded-lg bg-cyan-400 text-slate-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer"

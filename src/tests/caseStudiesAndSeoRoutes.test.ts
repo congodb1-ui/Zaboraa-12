@@ -95,8 +95,8 @@ describe('Case Studies & SEO Route Manifest Test Suite', () => {
   });
 
   describe('2. SEO Route Manifest & Canonical Hygiene', () => {
-    it('manifest defines exactly 53 routes (Prompt 3 + Phase 4 detail routes)', () => {
-      expect(ROUTE_MANIFEST).toHaveLength(53);
+    it('manifest defines exactly 57 routes (including NC2, AVS, AVS DR, and GCVE/VMC landing pages)', () => {
+      expect(ROUTE_MANIFEST).toHaveLength(57);
     });
 
     it('all routes have unique lowercase paths starting with slash', () => {
@@ -134,7 +134,10 @@ describe('Case Studies & SEO Route Manifest Test Suite', () => {
 
     it('correctly retrieves route SEO entry by path', () => {
       const homeSeo = getRouteSeo('/');
-      expect(homeSeo?.title).toBe('Zaboraa - Enterprise VMware Cloud Architecture');
+      expect(homeSeo?.title).toBe('Zaboraa - VMware Cloud Migration: NC2 on Azure, AVS & GCVE');
+      expect(getRouteSeo('/nc2-on-azure')?.h1).toContain('NC2 on Azure Migration');
+      expect(getRouteSeo('/azure-vmware-solution')?.h1).toContain('Azure VMware Solution');
+      expect(getRouteSeo('/azure-vmware-solution-dr')?.h1).toContain('Azure VMware Solution Disaster Recovery');
 
       const caseStudiesSeo = getRouteSeo('/case-studies');
       expect(caseStudiesSeo?.h1).toBe('Case Studies: VMware Migrations, DR and Automation for Middle East Government Entities');
@@ -162,12 +165,16 @@ describe('Case Studies & SEO Route Manifest Test Suite', () => {
       ]);
     });
 
-    it('adminService.getSeoMetadata returns all 53 routes including all 7 case studies, 18 KB runbooks, and 5 tutorials', async () => {
+    it('adminService.getSeoMetadata returns all 57 routes including new solution pages, case studies, KB runbooks, and tutorials', async () => {
       const { adminService } = await import('../services/adminService');
       const seoPages = await adminService.getSeoMetadata();
-      expect(seoPages.length).toBe(53);
+      expect(seoPages.length).toBe(57);
 
       const paths = seoPages.map(p => p.page_path);
+      expect(paths).toContain('/nc2-on-azure');
+      expect(paths).toContain('/azure-vmware-solution');
+      expect(paths).toContain('/azure-vmware-solution-dr');
+      expect(paths).toContain('/gcve-vmc');
       expect(paths).toContain('/case-studies');
       expect(paths).toContain('/case-studies/middle-east-gov-avs-framework');
       expect(paths).toContain('/case-studies/avs-to-avs-cross-region');
@@ -179,11 +186,14 @@ describe('Case Studies & SEO Route Manifest Test Suite', () => {
       expect(paths).not.toContain('/cases');
     });
 
-    it('adminService.generateSitemapXml produces clean sitemap with 52 URLs (excluding noindex) and no priority/changefreq', async () => {
+    it('adminService.generateSitemapXml produces clean sitemap with 56 URLs (excluding noindex) and no priority/changefreq', async () => {
       const { adminService } = await import('../services/adminService');
       const seoPages = await adminService.getSeoMetadata();
       const xml = adminService.generateSitemapXml(seoPages);
 
+      expect(xml).toContain('https://zaboraa.com/nc2-on-azure');
+      expect(xml).toContain('https://zaboraa.com/azure-vmware-solution');
+      expect(xml).toContain('https://zaboraa.com/azure-vmware-solution-dr');
       expect(xml).toContain('https://zaboraa.com/case-studies/middle-east-gov-avs-framework');
       expect(xml).toContain('https://zaboraa.com/case-studies/nsxt-microsegmentation-aria-networks');
       expect(xml).toContain('https://zaboraa.com/resources/kb/kb-ntx-1001');
@@ -191,7 +201,7 @@ describe('Case Studies & SEO Route Manifest Test Suite', () => {
       expect(xml).not.toContain('https://zaboraa.com/resources/videos');
       expect(xml).not.toContain('<priority>');
       expect(xml).not.toContain('<changefreq>');
-      expect(xml.split('<url>').length - 1).toBe(52);
+      expect(xml.split('<url>').length - 1).toBe(56);
     });
 
     it('handles legacy case studies with undefined facts safely without throwing scale error', () => {

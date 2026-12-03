@@ -609,7 +609,7 @@ export const INITIAL_SITE_DATA: SiteConfig = {
     ],
     bio: 'Founder-led VMware and Nutanix cloud migration and disaster-recovery advisory across Azure AVS, NC2, GCVE and VMC.',
     phone: '+91 7497624807',
-    email: 'wasim@zaboraa.com',
+    email: 'support@zaboraa.com',
     location: 'Pune & Global Advisory',
     portraitImage: '/assets/images/Wasim-Pic-02.webp',
     photoStyle: {
@@ -763,7 +763,7 @@ export const INITIAL_SITE_DATA: SiteConfig = {
     contactDetails: {
       location: 'Pune & Global Advisory',
       phone: '+91 7497624807',
-      email: 'wasim@zaboraa.com',
+      email: 'support@zaboraa.com',
       linkedInPersonal: 'https://www.linkedin.com/in/wasim-sayyed-8b857714b/',
       linkedInCompany: 'https://www.linkedin.com/company/zaboraa/'
     }

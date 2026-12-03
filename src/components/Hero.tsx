@@ -224,9 +224,9 @@ export const Hero: React.FC = () => {
                           filter: photoStyle?.brightness && photoStyle?.contrast && (photoStyle.brightness !== 100 || photoStyle.contrast !== 100)
                             ? `brightness(${photoStyle.brightness}%) contrast(${photoStyle.contrast}%)`
                             : undefined,
-                          objectPosition: photoStyle?.objectPosition || 'center'
+                          objectPosition: photoStyle?.objectPosition || 'top'
                         }}
-                        className="w-full h-full object-cover transition-transform duration-300"
+                        className="w-full h-full object-cover object-top transition-transform duration-300"
                       />
 
                       {/* Admin Overlay */}

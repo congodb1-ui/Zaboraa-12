@@ -420,7 +420,7 @@ export const Navbar: React.FC = () => {
                     onError={(e) => {
                       (e.currentTarget as HTMLElement).style.display = 'none';
                     }}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-top"
                   />
                 ) : (
                   <span className="w-full h-full flex items-center justify-center text-center font-bold text-cyan-300 text-[10px] leading-none">

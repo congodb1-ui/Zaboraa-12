@@ -1,12 +1,23 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import { Cpu, FileSpreadsheet, ShieldAlert, CpuIcon, Layers, HardDrive, ArrowRight, CheckCircle2, Sparkles, Download, Network, FolderGit2 } from 'lucide-react';
-import { GOOGLE_DRIVE_CONFIG } from '../../data/mediaAssets';
+import React, { useEffect } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { Cpu, FileSpreadsheet, ShieldAlert, CpuIcon, Layers, HardDrive, ArrowRight, CheckCircle2, Download, Network } from 'lucide-react';
 
 export const WorkbenchHubPage: React.FC = () => {
+  const { hash } = useLocation();
+
+  useEffect(() => {
+    if (!hash) return;
+    const targetId = hash.replace('#', '');
+    const el = document.getElementById(targetId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [hash]);
+
   const tools = [
     {
       id: 'sizing',
+      anchorId: 'avs',
       path: '/tools/sizing',
       icon: Cpu,
       title: 'Multi-Cloud Node & Storage Sizing Estimator',
@@ -39,6 +50,7 @@ export const WorkbenchHubPage: React.FC = () => {
     },
     {
       id: 'nutanix-nc2-assessment',
+      anchorId: 'nc2',
       path: '/tools/nutanix-nc2-assessment',
       icon: Cpu,
       title: 'Nutanix NC2 on Azure Migration Assessment Engine',
@@ -71,6 +83,7 @@ export const WorkbenchHubPage: React.FC = () => {
     },
     {
       id: 'dr-planner',
+      anchorId: 'dr',
       path: '/tools/dr-planner',
       icon: ShieldAlert,
       title: 'Disaster Recovery RPO/RTO & WAN Replication Calculator',
@@ -94,11 +107,11 @@ export const WorkbenchHubPage: React.FC = () => {
       subtitle: 'Dynamic BOM Deliverable & Architecture Exporter',
       badge: 'Architecture Engine',
       accentColor: 'border-indigo-500/40 text-indigo-400 bg-indigo-950/20',
-      description: 'Synthesize sizing inputs or imported RVTools assessments into a verified bill of materials (BOM), visual multi-tier topology cards, and advisory briefing dossiers with presentation-ready deliverables and Google Drive workspace synchronization.',
+      description: 'Synthesize sizing inputs or imported RVTools assessments into a verified bill of materials (BOM), visual multi-tier topology cards, and advisory briefing dossiers with presentation-ready deliverables.',
       capabilities: [
         'Dual inputs: Automated RVTools inventory or manual parameter forms',
         'Generates hardware BOM, networking interconnects, and license mapping',
-        'One-click PDF/JSON architecture dossier export with Google Drive cloud repository sync',
+        'One-click PDF/JSON/BOM architecture dossier export',
         'Enterprise architecture standards tailored to AVS, GCVE, and VMC'
       ]
     }
@@ -127,6 +140,7 @@ export const WorkbenchHubPage: React.FC = () => {
           return (
             <div
               key={tool.id}
+              id={tool.anchorId}
               className="flex flex-col justify-between p-8 rounded-xl bg-slate-900/60 hover:bg-slate-900/90 border border-slate-800 hover:border-slate-700 transition-all duration-300 group shadow-md"
             >
               <div className="space-y-6">
@@ -180,39 +194,21 @@ export const WorkbenchHubPage: React.FC = () => {
         })}
       </div>
 
-      {/* Cloud Drive Architecture Workspace Banner */}
-      <div className="relative rounded-2xl border border-indigo-500/30 bg-gradient-to-r from-slate-900 via-indigo-950/30 to-slate-900 p-6 sm:p-8 shadow-xl overflow-hidden">
-        <div className="absolute top-0 right-0 w-96 h-96 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="relative z-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-2 max-w-3xl">
-            <div className="flex items-center gap-2">
-              <FolderGit2 className="w-5 h-5 text-indigo-400" />
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-indigo-400">
-                Cloud Architecture Workspace & Repository Bridge
-              </span>
-              <span className="px-2 py-0.5 rounded-full bg-indigo-500/20 border border-indigo-500/30 text-[10px] font-mono text-indigo-300">
-                Connected
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-bold text-white">
-              Google Drive Cloud Storage & Architecture Workspace
-            </h2>
-            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Centralized workspace repository for client RVTools assessments, sized bare-metal BOM configurations, and generated 3D isometric blueprints. Synchronized with executive dossiers and verified deployment specifications.
-            </p>
-            <div className="flex flex-wrap items-center gap-3 pt-2 text-xs font-mono text-slate-400">
-              <div className="flex items-center gap-1.5 text-slate-300">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span>Active Workspace ID: <span className="text-indigo-300">{GOOGLE_DRIVE_CONFIG.folderId}</span></span>
-              </div>
-              <span className="text-slate-600">|</span>
-              <div className="flex items-center gap-1.5 text-slate-300">
-                <Sparkles className="w-4 h-4 text-cyan-400" />
-                <span>Continuous Assessment & Blueprint Sync</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      {/* Architecture Guidance Links */}
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-5 text-xs sm:text-sm text-slate-300 leading-relaxed">
+        For architecture guidance, see{' '}
+        <Link to="/nc2-on-azure" className="text-[#22d3ee] hover:underline font-medium">
+          NC2 on Azure migration
+        </Link>
+        ,{' '}
+        <Link to="/azure-vmware-solution" className="text-[#22d3ee] hover:underline font-medium">
+          Azure VMware Solution
+        </Link>
+        , or{' '}
+        <Link to="/azure-vmware-solution-dr" className="text-[#22d3ee] hover:underline font-medium">
+          AVS disaster recovery architecture
+        </Link>
+        .
       </div>
     </div>
   );

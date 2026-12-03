@@ -54,11 +54,11 @@ export const ROUTE_MANIFEST: RouteSeoEntry[] = [
   // 1. Homepage
   {
     path: '/',
-    title: 'Zaboraa - Enterprise VMware Cloud Architecture',
-    description: 'Enterprise VMware cloud architecture, AVS, GCVE, and VMC migrations by Wasim Sayyed. Free browser-based tools: RVTools Analyzer, AVS Sizing, NC2 Assessment.',
+    title: 'Zaboraa - VMware Cloud Migration: NC2 on Azure, AVS & GCVE',
+    description: 'Enterprise VMware cloud migration by Wasim Sayyed. NC2 on Azure, AVS & GCVE. Free sizing tools, runbook-driven cutovers, 25+ migrations.',
     h1: 'Minimal Downtime VMware Cloud & Hyperscaler Migration Authority',
-    summary: 'Zaboraa provides founder-led VMware enterprise cloud architecture, hyperscaler migration frameworks, and sovereign infrastructure design. Led by Principal VMware Architect Wasim Sayyed, the platform features free browser-based tools for RVTools analysis, node sizing, and DR planning. Every assessment tool executes client-side with zero server storage.',
-    lastmod: '2026-11-03',
+    summary: 'Zaboraa is a founder-led enterprise VMware cloud architecture advisory. Architecting mission-critical enterprise cloud evacuations and automated disaster recovery across Azure AVS, Nutanix NC2, AWS VMC, and Google Cloud GCVE with free browser-based engineering tools.',
+    lastmod: '2026-12-02',
     jsonld: [
       BASE_ORGANIZATION_JSONLD,
       {
@@ -66,6 +66,246 @@ export const ROUTE_MANIFEST: RouteSeoEntry[] = [
         '@type': 'WebSite',
         'name': 'Zaboraa',
         'url': 'https://zaboraa.com'
+      }
+    ]
+  },
+
+  // Dedicated Solution Landing Pages (Step 2-4 + GCVE/VMC)
+  {
+    path: '/nc2-on-azure',
+    title: 'NC2 on Azure Migration: VMware to Nutanix | Zaboraa',
+    description: 'Runbook-driven VMware to Nutanix NC2 on Azure migration. NCP-CI-Azure 6.10 certified. Free NC2 Assessment Tool. Book a briefing with Wasim Sayyed.',
+    h1: 'NC2 on Azure Migration: Enterprise VMware to Nutanix Architecture',
+    summary: 'Runbook-driven VMware workload migration to Nutanix Cloud Clusters (NC2) on Microsoft Azure. Eliminates VMware licensing via Nutanix AHV and Nutanix Move with RPO 5-15 min and RTO 1-2 hr disaster recovery validation. Architected by Wasim Sayyed, NCP-CI-Azure 6.10 certified.',
+    lastmod: '2026-12-02',
+    jsonld: [
+      BASE_ORGANIZATION_JSONLD,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        'name': 'NC2 on Azure Migration Architecture',
+        'provider': { '@id': 'https://zaboraa.com/#organization' },
+        'url': 'https://zaboraa.com/nc2-on-azure',
+        'description': 'Runbook-driven VMware to Nutanix NC2 on Azure migration with Nutanix Move, AHV, Flow Virtual Networking, and RPO 5-15 min / RTO 1-2 hr DR validation.'
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://zaboraa.com' },
+          { '@type': 'ListItem', 'position': 2, 'name': 'NC2 on Azure Migration', 'item': 'https://zaboraa.com/nc2-on-azure' }
+        ]
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': [
+          {
+            '@type': 'Question',
+            'name': 'What is the difference between NC2 on Azure and Azure VMware Solution (AVS)?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'NC2 on Azure runs Nutanix AHV as the hypervisor on Azure bare-metal nodes, eliminating the need for VMware licensing entirely. Azure VMware Solution (AVS) runs VMware vSphere on Azure bare-metal and requires VMware licensing included in the service price. NC2 is the preferred path for organisations exiting VMware licensing under the Broadcom acquisition. AVS is preferred for pure lift-and-shift where maintaining vSphere tooling is a priority.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'How long does an NC2 on Azure migration take?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'A typical 50–100 VM wave migrates within a planned maintenance window using Nutanix Move, with pre-seeding over ExpressRoute completed in advance. The actual cutover phase for a prepared wave is typically under 4 hours. Full programme timelines for 300+ VM estates run 8–16 weeks including discovery, sizing, staging, and DR validation.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'Does NC2 on Azure require a VMware license?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'No. NC2 on Azure uses Nutanix AHV as the hypervisor, which does not require a VMware vSphere license. This is one of the primary reasons enterprises are choosing NC2 as their VMware exit path following the Broadcom acquisition of VMware, which has increased licensing costs significantly.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'What is Nutanix Move and how does it work for NC2 migration?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'Nutanix Move is a free VM migration tool that replicates virtual machines from VMware vSphere (ESXi) to Nutanix AHV. It works by seeding VM disk data asynchronously over ExpressRoute before the cutover window, then performing a final delta sync and cutover during a brief maintenance window. It automatically injects VirtIO storage and network drivers, eliminating manual driver work.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'What RPO and RTO can NC2 on Azure disaster recovery achieve?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'With a properly architected DR solution on NC2 — using VMware SRM, Zerto, or Nutanix Leap — target RPO of 5–15 minutes and RTO of 1–2 hours is achievable for enterprise workloads. These targets are validated through non-disruptive test failover drills before go-live.'
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path: '/azure-vmware-solution',
+    title: 'Azure VMware Solution Migration & Architecture | Zaboraa',
+    description: 'AVS migration with HCX, NSX-T zero-trust, and ANF decoupled storage. VCAP-DCV Design 2023 certified. Free AVS Sizing Tool by Wasim Sayyed.',
+    h1: 'Azure VMware Solution (AVS): Enterprise Migration & Architecture',
+    summary: 'Lift-and-shift enterprise VMware workloads to Microsoft Azure VMware Solution with HCX Replication-Assisted vMotion, NSX-T zero-trust microsegmentation, and decoupled Azure NetApp Files external NFS storage. Architected by Wasim Sayyed, VCAP-DCV Design 2023 certified.',
+    lastmod: '2026-12-02',
+    jsonld: [
+      BASE_ORGANIZATION_JSONLD,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        'name': 'Azure VMware Solution Migration & Architecture',
+        'provider': { '@id': 'https://zaboraa.com/#organization' },
+        'url': 'https://zaboraa.com/azure-vmware-solution',
+        'description': 'Azure VMware Solution migration architecture featuring HCX L2 network extension, NSX-T zero-trust microsegmentation, and decoupled Azure NetApp Files storage.'
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://zaboraa.com' },
+          { '@type': 'ListItem', 'position': 2, 'name': 'Azure VMware Solution', 'item': 'https://zaboraa.com/azure-vmware-solution' }
+        ]
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': [
+          {
+            '@type': 'Question',
+            'name': 'How many AVS nodes do I need for my VMware workloads?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': "AVS node count is determined by CPU, RAM, and vSAN storage requirements of your VM inventory. A common mistake is letting storage demand drive node count upward unnecessarily. Zaboraa's approach decouples external storage using Azure NetApp Files (ANF) as an NFS datastore inside AVS, separating the storage scaling axis from compute — typically reducing node count by 30–50% in storage-heavy environments."
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'What is VMware HCX and do I need it for AVS migration?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'VMware HCX is the standard migration engine for AVS. It provides live vMotion, Replication-Assisted vMotion (RAV) for large VMs, Bulk migration for non-critical workloads, and L2 Network Extension to stretch on-prem VLANs into AVS without IP changes. HCX is included in AVS at no additional cost and is the recommended migration path for most enterprises.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'Can I use my existing storage with Azure VMware Solution?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': "AVS includes vSAN storage built into the nodes, but you can also attach Azure NetApp Files (ANF) as an external NFS datastore. ANF is recommended for large storage footprints to avoid over-provisioning nodes for storage alone. This is called the decoupled storage architecture and is a core part of Zaboraa's AVS sizing methodology."
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'What is the difference between AVS and VMware Cloud on AWS (VMC)?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'Both run native VMware vSphere on bare-metal in a hyperscaler. The key differences are: AVS is a Microsoft first-party service with deeper Azure native integration (ExpressRoute, ANF, Azure AD); VMC on AWS is a VMware/AWS joint offering with deeper AWS native integration (FSx for NetApp ONTAP, Transit Gateway). The choice is typically driven by which hyperscaler the organisation has a primary commercial relationship with.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'How is NSX-T microsegmentation deployed in AVS?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': "NSX-T is included in AVS and provides east-west microsegmentation via the Distributed Firewall (DFW). Zaboraa's approach uses Aria Operations for Networks (vRNI) with IPFIX flow discovery to map all east-west traffic before writing a single DFW rule — ensuring no application is inadvertently blocked at cutover. This zero-trust discovery-first approach is part of every Zaboraa AVS engagement."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path: '/azure-vmware-solution-dr',
+    title: 'AVS Disaster Recovery: SRM Architecture & Drills | Zaboraa',
+    description: 'VMware SRM disaster recovery for Azure VMware Solution. RPO 5–15 min, RTO 1–2 hr. Free DR Planner tool and non-disruptive failover drills at Zaboraa.',
+    h1: 'Azure VMware Solution Disaster Recovery: SRM Architecture & DR Validation',
+    summary: 'Runbook-driven Azure VMware Solution disaster recovery architecture using VMware Site Recovery Manager (SRM), vSphere Replication, Zerto, and JetStream DR. Delivers RPO 5-15 minutes, RTO 1-2 hours, and non-disruptive quarterly failover validation.',
+    lastmod: '2026-12-02',
+    jsonld: [
+      BASE_ORGANIZATION_JSONLD,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        'name': 'Azure VMware Solution Disaster Recovery Architecture',
+        'provider': { '@id': 'https://zaboraa.com/#organization' },
+        'url': 'https://zaboraa.com/azure-vmware-solution-dr',
+        'description': 'Site Recovery Manager (SRM), vSphere Replication, Zerto, and JetStream DR architecture for Azure VMware Solution with RPO 5-15 min and RTO 1-2 hr.'
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://zaboraa.com' },
+          { '@type': 'ListItem', 'position': 2, 'name': 'AVS Disaster Recovery', 'item': 'https://zaboraa.com/azure-vmware-solution-dr' }
+        ]
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': [
+          {
+            '@type': 'Question',
+            'name': 'What RPO and RTO can Azure VMware Solution SRM achieve?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'With VMware Site Recovery Manager (SRM) and vSphere Replication over ExpressRoute, AVS DR achieves RPO of 5–15 minutes and RTO of 1–2 hours for typical enterprise workloads. Lower RPO targets (under 1 minute) are achievable with Zerto for AVS using journal-based continuous replication, at higher cost.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'What is the difference between SRM and Zerto for AVS disaster recovery?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'VMware SRM with vSphere Replication is the standard AVS DR solution — included in AVS licensing, well-documented, and appropriate for RPO targets of 5–15 minutes. Zerto for AVS provides journal-based continuous replication for near-zero RPO, suited to financial and transactional workloads where every second of data loss matters. JetStream DR for AVS is a third option, Microsoft-integrated via the AVS marketplace, suited to Tier-0 application protection.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'How do I test AVS disaster recovery without impacting production?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'VMware SRM supports non-disruptive test failover — it spins up recovered VMs in an isolated network bubble inside the AVS recovery site without interrupting production replication. This allows quarterly DR drills without risk. Zaboraa documents every test failover result in the runbook and uses the results to validate the RTO sequencing before the next scheduled drill.'
+            }
+          },
+          {
+            '@type': 'Question',
+            'name': 'Can AVS disaster recovery protect workloads in multiple Azure regions?',
+            'acceptedAnswer': {
+              '@type': 'Answer',
+              'text': 'Yes. The standard AVS DR topology is on-premises to AVS primary site (for initial migration resilience), then AVS primary to AVS secondary across Azure regions for cloud-native resilience. SRM supports both topologies. Cross-region AVS DR uses Azure ExpressRoute Global Reach or Azure Route Server for the replication path between regions.'
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    path: '/gcve-vmc',
+    title: 'GCVE & VMware Cloud on AWS Architecture | Zaboraa',
+    description: 'Google Cloud VMware Engine (GCVE) and VMware Cloud on AWS (VMC) migration architecture, Private Services Access, Connected VPC ENI, and NFS storage.',
+    h1: 'Google Cloud VMware Engine (GCVE) & VMware Cloud on AWS (VMC)',
+    summary: 'Multi-cloud bare-metal VMware SDDC architecture across Google Cloud VMware Engine (GCVE) and VMware Cloud on AWS (VMC) featuring Private Services Access peering, Connected VPC ENI routing, and decoupled external NFS datastores.',
+    lastmod: '2026-12-02',
+    jsonld: [
+      BASE_ORGANIZATION_JSONLD,
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        'name': 'GCVE and VMware Cloud on AWS Architecture',
+        'provider': { '@id': 'https://zaboraa.com/#organization' },
+        'url': 'https://zaboraa.com/gcve-vmc',
+        'description': 'Enterprise migration and bare-metal SDDC design for Google Cloud VMware Engine (GCVE) and VMware Cloud on AWS (VMC).'
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        'itemListElement': [
+          { '@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': 'https://zaboraa.com' },
+          { '@type': 'ListItem', 'position': 2, 'name': 'GCVE & VMC', 'item': 'https://zaboraa.com/gcve-vmc' }
+        ]
       }
     ]
   },

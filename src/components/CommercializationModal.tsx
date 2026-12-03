@@ -264,7 +264,7 @@ export const CommercializationModal: React.FC<CommercializationModalProps> = ({
                     onError={(e) => {
                       (e.currentTarget as HTMLElement).style.display = 'none';
                     }}
-                    className="w-11 h-11 rounded-full border border-cyan-500/60 object-cover"
+                    className="w-11 h-11 rounded-full border border-cyan-500/60 object-cover object-top"
                   />
                 ) : (
                   <div className="w-11 h-11 rounded-full bg-cyan-950 text-cyan-400 border border-cyan-800 flex items-center justify-center font-bold font-mono text-base">

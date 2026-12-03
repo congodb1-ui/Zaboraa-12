@@ -1604,6 +1604,18 @@ export const RVToolsAnalyzerPage: React.FC = () => {
         )}
       </div>
 
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to="/azure-vmware-solution" className="text-[#22d3ee] hover:underline font-medium">
+          Azure VMware Solution migration architecture
+        </Link>{' '}
+        or{' '}
+        <Link to="/nc2-on-azure" className="text-[#22d3ee] hover:underline font-medium">
+          NC2 on Azure migration architecture
+        </Link>
+        .
+      </div>
+
       {/* Print Dossier Modal (Zero Costing) */}
       {showPrintModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md p-4 sm:p-8 overflow-y-auto flex justify-center">

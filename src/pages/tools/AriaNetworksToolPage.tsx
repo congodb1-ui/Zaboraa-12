@@ -126,6 +126,14 @@ export const AriaNetworksToolPage: React.FC = () => {
           </Link>
         </div>
       </div>
+
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to="/azure-vmware-solution" className="text-[#22d3ee] hover:underline font-medium">
+          Azure VMware Solution NSX-T microsegmentation architecture
+        </Link>
+        .
+      </div>
     </div>
   );
 };

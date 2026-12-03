@@ -1,6 +1,0 @@
-{
-  "summary":  "Implementation plan for the 5 core enterprise cloud workbench modules: RVTools ingestion & health analytics with expandable snapshot risk checklist, Disaster Recovery calculator with TCO savings, Multi-cloud node sizing with decoupled external NFS, unified cross-tool state handoff, and automated 3D isometric architecture blueprint generation powered by @google/genai with bundled enterprise fallbacks.",
-  "updatedAt":  "2026-10-10T05:27:24.730050865Z",
-  "requestFeedback":  true,
-  "userFacing":  true
-}

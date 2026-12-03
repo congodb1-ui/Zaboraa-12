@@ -1337,6 +1337,14 @@ ${report.waves
         </div>
       )}
 
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to="/nc2-on-azure" className="text-[#22d3ee] hover:underline font-medium">
+          NC2 on Azure migration architecture
+        </Link>
+        .
+      </div>
+
       {/* VM Detail Drawer / Inspection Modal */}
       {inspectedVm && (
         <div className="fixed inset-0 z-50 overflow-hidden bg-slate-950/80 backdrop-blur-sm flex justify-end animate-in fade-in duration-150">

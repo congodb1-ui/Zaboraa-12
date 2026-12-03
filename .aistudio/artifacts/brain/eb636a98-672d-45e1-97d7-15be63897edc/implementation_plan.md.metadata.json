@@ -1,6 +1,0 @@
-{
-  "summary": "Comprehensive revised implementation plan covering the 4-step wizard refactoring, fixing the admin portal authentication bug with Supabase Auth, implementing admin-controlled feature toggles, and saving every generated blueprint to Supabase Storage with strict RLS policies.",
-  "updatedAt": "2026-10-16T10:01:03.188465229Z",
-  "requestFeedback": true,
-  "userFacing": true
-}

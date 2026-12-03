@@ -1039,6 +1039,14 @@ export const DRPlannerPage: React.FC = () => {
         </div>
       </div>
 
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to="/azure-vmware-solution-dr" className="text-[#22d3ee] hover:underline font-medium">
+          Azure VMware Solution disaster recovery architecture
+        </Link>
+        .
+      </div>
+
       {/* Print Modal */}
       {showPrintModal && (
         <div className="fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md p-4 sm:p-8 overflow-y-auto flex justify-center">

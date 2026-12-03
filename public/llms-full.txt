@@ -833,6 +833,6 @@ Six phases: RVTools discovery, HCX fleet provisioning, live L2 extension, wave m
 ## Contact
 - Website: https://zaboraa.com
 - Location: Pune, Maharashtra, India
-- Email: wasim@zaboraa.com
+- Email: support@zaboraa.com
 - Founder LinkedIn: https://www.linkedin.com/in/wasim-sayyed-8b857714b/
 - Company LinkedIn: https://www.linkedin.com/company/145341200/

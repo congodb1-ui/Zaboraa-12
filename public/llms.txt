@@ -14,6 +14,12 @@ Every public page on zaboraa.com is prerendered as full semantic static HTML for
 - [DR RPO/RTO Planner](https://zaboraa.com/tools/dr-planner): Compares SRM + vSphere Replication, Zerto, JetStream DR, and Veeam; WAN bandwidth, 5-minute to 24-hour RPO modeling, RTO timeline, Excel and PDF export.
 - [Hybrid Blueprint Generator](https://zaboraa.com/tools/design-generator): 5-step wizard producing a bill of materials, architecture diagram, and executive dossier for five VMware/Nutanix migration paths.
 
+## Solution architecture guides
+- [NC2 on Azure Migration](https://zaboraa.com/nc2-on-azure): Enterprise VMware to Nutanix Cloud Clusters (NC2) on Azure migration with Nutanix Move, AHV, Flow Virtual Networking, and RPO 5-15 min / RTO 1-2 hr DR validation.
+- [Azure VMware Solution (AVS) Migration](https://zaboraa.com/azure-vmware-solution): Lift-and-shift VMware migration to Azure VMware Solution with HCX, NSX-T zero-trust microsegmentation, and decoupled Azure NetApp Files storage.
+- [AVS Disaster Recovery (SRM)](https://zaboraa.com/azure-vmware-solution-dr): VMware Site Recovery Manager (SRM), vSphere Replication, Zerto, and JetStream DR architecture for Azure VMware Solution.
+- [GCVE & VMware Cloud on AWS](https://zaboraa.com/gcve-vmc): Bare-metal VMware architecture across Google Cloud VMware Engine and VMware Cloud on AWS.
+
 ## Architecture disciplines
 - [Azure VMware Solution (AVS)](https://zaboraa.com/disciplines/avs): Enterprise bare-metal nodes, ExpressRoute FastPath, and decoupled Azure NetApp Files datastores.
 - [Google Cloud VMware Engine (GCVE)](https://zaboraa.com/disciplines/gcve): Private Services Access peering, VPC integration, and Google Cloud NetApp Volumes / Filestore.
@@ -73,7 +79,7 @@ Wasim Sayyed, Founder and Principal VMware Architect. 13+ years in VMware infras
 
 ## Contact
 - Website: https://zaboraa.com
-- Email: wasim@zaboraa.com
+- Email: support@zaboraa.com
 - Location: Pune, Maharashtra, India
 - Company LinkedIn: https://www.linkedin.com/company/145341200/
 

@@ -26,6 +26,10 @@ import { RouteHead } from './components/seo/RouteHead';
 import { HomePage } from './pages/HomePage';
 
 // Lazy-loaded Route Pages & Admin Area (P3-03 Code Splitting)
+const NC2OnAzurePage = lazy(() => import('./pages/NC2OnAzurePage'));
+const AVSPage = lazy(() => import('./pages/AVSPage'));
+const AVSDRPage = lazy(() => import('./pages/AVSDRPage'));
+const GCVEVMCPage = lazy(() => import('./pages/GCVEVMCPage'));
 const DisciplineDetailPage = lazy(() => import('./pages/DisciplineDetailPage').then(m => ({ default: m.DisciplineDetailPage })));
 const WorkbenchHubPage = lazy(() => import('./pages/tools/WorkbenchHubPage').then(m => ({ default: m.WorkbenchHubPage })));
 const NodeSizingToolPage = lazy(() => import('./pages/tools/NodeSizingToolPage').then(m => ({ default: m.NodeSizingToolPage })));
@@ -218,6 +222,10 @@ export default function App() {
                   {/* 1. Public Site Routes (Isolated from Admin Layout) */}
                   <Route element={<PublicLayout />}>
                     <Route path="/" element={<HomePage />} />
+                    <Route path="/nc2-on-azure" element={<NC2OnAzurePage />} />
+                    <Route path="/azure-vmware-solution" element={<AVSPage />} />
+                    <Route path="/azure-vmware-solution-dr" element={<AVSDRPage />} />
+                    <Route path="/gcve-vmc" element={<GCVEVMCPage />} />
                     <Route path="/disciplines/:id" element={<DisciplineDetailPage />} />
                     <Route path="/tools" element={<WorkbenchHubPage />} />
                     <Route path="/tools/sizing" element={<NodeSizingToolPage />} />

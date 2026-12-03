@@ -2,7 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://zaboraa.com</loc>
-    <lastmod>2026-11-03</lastmod>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://zaboraa.com/nc2-on-azure</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://zaboraa.com/azure-vmware-solution</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://zaboraa.com/azure-vmware-solution-dr</loc>
+    <lastmod>2026-12-02</lastmod>
+  </url>
+  <url>
+    <loc>https://zaboraa.com/gcve-vmc</loc>
+    <lastmod>2026-12-02</lastmod>
   </url>
   <url>
     <loc>https://zaboraa.com/disciplines/avs</loc>

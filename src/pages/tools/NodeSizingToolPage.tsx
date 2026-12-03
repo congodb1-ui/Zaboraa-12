@@ -1179,6 +1179,18 @@ export const NodeSizingToolPage: React.FC = () => {
           <span>{PRICING_META.notice}</span>
         </p>
       </section>
+
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to="/azure-vmware-solution" className="text-[#22d3ee] hover:underline font-medium">
+          Azure VMware Solution sizing and ANF storage architecture
+        </Link>{' '}
+        or{' '}
+        <Link to="/nc2-on-azure" className="text-[#22d3ee] hover:underline font-medium">
+          NC2 on Azure migration architecture
+        </Link>
+        .
+      </div>
     </div>
   );
 };

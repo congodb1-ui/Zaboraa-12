@@ -1829,7 +1829,7 @@ export const CustomizerDrawer: React.FC = () => {
                     <label className="text-[10px] text-slate-400 font-mono uppercase">Email Address</label>
                     <input
                       type="email"
-                      value={aboutContact.email || 'wasim@zaboraa.com'}
+                      value={aboutContact.email || 'support@zaboraa.com'}
                       onChange={(e) => {
                         const val = e.target.value;
                         setAboutContact(prev => ({ ...prev, email: val }));

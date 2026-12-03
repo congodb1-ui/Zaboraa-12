@@ -54,6 +54,13 @@ export const TutorialDetailPage: React.FC = () => {
     .filter((t) => (t.slug || t.id).toLowerCase() !== (tutorial.slug || tutorial.id).toLowerCase())
     .slice(0, 3);
 
+  const guidanceTarget =
+    tutorial.category === 'Disaster Recovery'
+      ? { to: '/azure-vmware-solution-dr', anchor: 'Azure VMware Solution disaster recovery architecture' }
+      : /nc2|nutanix/i.test(`${tutorial.title} ${tutorial.slug}`)
+      ? { to: '/nc2-on-azure', anchor: 'NC2 on Azure migration architecture' }
+      : { to: '/azure-vmware-solution', anchor: 'Azure VMware Solution migration architecture' };
+
   return (
     <div className="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto space-y-10">
       {/* Breadcrumb Navigation */}
@@ -208,13 +215,27 @@ export const TutorialDetailPage: React.FC = () => {
                   ) : (
                     <Terminal className="w-4 h-4 text-cyan-400 shrink-0" />
                   )}
-                  <span>{section.callout.title}</span>
+                  <span>
+                    {section.callout.type === 'warning'
+                      ? 'Architecture Warning'
+                      : section.callout.type === 'tip'
+                      ? 'Engineering Tip'
+                      : 'Architect Note'}
+                  </span>
                 </div>
                 <p className="pl-6 text-slate-200/90">{section.callout.text}</p>
               </aside>
             )}
           </section>
         ))}
+      </div>
+
+      <div className="rounded-xl bg-[#0f172a] border border-[#334155] p-4 text-xs sm:text-sm text-slate-300">
+        For architecture guidance, see{' '}
+        <Link to={guidanceTarget.to} className="text-[#22d3ee] hover:underline font-medium">
+          {guidanceTarget.anchor}
+        </Link>
+        .
       </div>
 
       {/* Related Resources & CTAs */}

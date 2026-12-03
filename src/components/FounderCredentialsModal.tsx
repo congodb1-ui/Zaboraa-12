@@ -40,7 +40,7 @@ export const FounderCredentialsModal: React.FC = () => {
       setName(founder.name || 'Wasim Sayyed');
       setRole(founder.role || 'Lead Principal Multi-Cloud Solutions Architect');
       setLocation(founder.location || 'Global Availability');
-      setEmail(founder.email || 'wasim@zaboraa.com');
+      setEmail(founder.email || 'support@zaboraa.com');
       setPhone(founder.phone || '+91 74986 24807');
       setBio(founder.bio || '');
       setCertifications(founder.certifications || []);

@@ -1,11 +1,11 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useCustomization } from '../context/CustomizationContext';
-import { ShieldCheck, Phone, Mail, ArrowUp, FolderGit2 } from 'lucide-react';
+import { ShieldCheck, Phone, Mail, ArrowUp } from 'lucide-react';
 import { ZaboraaLogoMark } from './ZaboraaLogo';
 
 export const Footer: React.FC = () => {
-  const { siteConfig, brandName, setIsBriefingModalOpen, setIsCustomizerOpen, isAdmin } = useCustomization();
+  const { siteConfig, brandName, setIsCustomizerOpen, isAdmin } = useCustomization();
   const { founder } = siteConfig;
 
   const scrollToTop = () => {
@@ -40,10 +40,6 @@ export const Footer: React.FC = () => {
               <div className="flex items-center gap-1 text-emerald-400">
                 <ShieldCheck className="w-4 h-4" />
                 <span className="font-semibold">NDA Protected Engagement</span>
-              </div>
-              <div className="flex items-center gap-1.5 text-indigo-400 font-mono text-[11px]">
-                <FolderGit2 className="w-4 h-4" />
-                <span>Google Drive Cloud Workspace</span>
               </div>
             </div>
           </div>
@@ -85,10 +81,30 @@ export const Footer: React.FC = () => {
           {/* Col 3: Dedicated Platforms */}
           <div className="space-y-3">
             <div className="text-white font-semibold uppercase tracking-wider text-[11px]">
-              Architectural Disciplines
+              Solution Architectures
             </div>
             <ul className="space-y-2">
-              {(siteConfig.platformShowcases || []).slice(0, 6).map(p => (
+              <li>
+                <Link to="/nc2-on-azure" className="hover:text-cyan-400 transition-colors font-semibold text-amber-300">
+                  NC2 on Azure Migration
+                </Link>
+              </li>
+              <li>
+                <Link to="/azure-vmware-solution" className="hover:text-cyan-400 transition-colors font-semibold text-cyan-300">
+                  Azure VMware Solution (AVS)
+                </Link>
+              </li>
+              <li>
+                <Link to="/azure-vmware-solution-dr" className="hover:text-cyan-400 transition-colors">
+                  AVS Disaster Recovery (SRM)
+                </Link>
+              </li>
+              <li>
+                <Link to="/gcve-vmc" className="hover:text-cyan-400 transition-colors">
+                  GCVE &amp; VMC on AWS
+                </Link>
+              </li>
+              {(siteConfig.platformShowcases || []).slice(0, 3).map(p => (
                 <li key={p.id}>
                   <Link to={`/disciplines/${p.id}`} className="hover:text-cyan-400 transition-colors">
                     {p.title}
@@ -109,11 +125,11 @@ export const Footer: React.FC = () => {
               <div className="text-[11px] text-slate-400">{founder.location || 'Pune & Global Advisory'}</div>
               <div className="pt-2 space-y-1.5">
                 <a
-                  href={`mailto:${founder.email || 'wasim@zaboraa.com'}`}
+                  href={`mailto:${founder.email || 'support@zaboraa.com'}`}
                   className="flex items-center gap-1.5 hover:text-cyan-400 transition-colors text-slate-300"
                 >
                   <Mail className="w-3.5 h-3.5 text-cyan-400" />
-                  <span>{founder.email || 'wasim@zaboraa.com'}</span>
+                  <span>{founder.email || 'support@zaboraa.com'}</span>
                 </a>
                 <a
                   href={`tel:${(founder.phone || '+91 7497624807').replace(/\s+/g, '')}`}
@@ -122,14 +138,6 @@ export const Footer: React.FC = () => {
                   <Phone className="w-3.5 h-3.5 text-cyan-400" />
                   <span>{founder.phone || '+91 7497624807'}</span>
                 </a>
-              </div>
-              <div className="pt-2">
-                <button
-                  onClick={() => setIsBriefingModalOpen(true)}
-                  className="px-3 py-1.5 rounded bg-cyan-400 hover:bg-cyan-300 text-slate-950 font-bold text-xs transition-colors cursor-pointer"
-                >
-                  Schedule Technical Call
-                </button>
               </div>
             </div>
           </div>

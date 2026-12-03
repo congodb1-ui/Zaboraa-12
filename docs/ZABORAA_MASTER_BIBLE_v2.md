@@ -1,22 +1,28 @@
-# ZABORAA MASTER BIBLE — v2.2
+# ZABORAA MASTER BIBLE — v2.3
 **Single source of truth for Zaboraa — for AI video, content and marketing prompts**
 
 > **READ THIS FIRST (accuracy note for any AI using this file).**
 > Zaboraa is **NOT** a consumer AI-tools platform. It is a **founder-led enterprise VMware / hyperscaler cloud-architecture advisory** with a free **engineering workbench of 6 calculators/assessment tools**. There is **no pricing page, no credits system, no billing and no generation history** in the codebase. Do not invent them.
-> **Source precedence (v2.2):** (0) the founder's decisions **D1–D9** (SEO Master §19.2) → (1) the codebase as updated on **13 Nov 2026** (Normalized Template Refactor) → (2) this file → (3) older documents / v1.x. Founder decisions override any code value they contradict; Phase 1 of the SEO Master brings the code in line. Where the code contradicts itself it is tagged **[CONFLICT-IN-CODE]** and the founder must decide before the claim is used in marketing.
+> **Source precedence (v2.3):** (0) the founder's decisions **D1–D9** (SEO Master §19.2) → (1) the codebase as updated on **2 Dec 2026** (7-screen Homepage & Dedicated Service Pages + FAQPage Schema) → (2) this file → (3) older documents / v1.x. Founder decisions override any code value they contradict; Phase 1 of the SEO Master brings the code in line. Where the code contradicts itself it is tagged **[CONFLICT-IN-CODE]** and the founder must decide before the claim is used in marketing.
 > Tags: **[NOT IN CODEBASE]** supply from founder · **[DERIVED]** reasoned summary, not a quote · **[CONFLICT-IN-CODE]** two places disagree · **[HOLD]** do not publish yet · **[VERIFY]** could not be confirmed from the zip.
 > Companion file: `ZABORAA-SEO-MASTER-v3.1.md` (SEO / GEO status, implementation plan and Antigravity runbook).
-> **v2.2 (13 Nov 2026):** Updated to reflect the normalized 6 Enterprise Architecture Blueprint Generator templates, string constants SSOT (`templateStrings.ts`), pure ref-backed state handler (`wizardStateRef`), and dynamic target/source array synchronization.
+> **v2.3 (2026-12-02):** Restructured 7-screen homepage (`HomePage.tsx`), 4 dedicated SEO service pages (`/nc2-on-azure`, `/azure-vmware-solution`, `/azure-vmware-solution-dr`, `/gcve-vmc`), `FAQPage` JSON-LD + FAQ accordions on NC2/AVS/AVS-DR pages, sitemap expanded to 56 indexable URLs (`ROUTE_MANIFEST` updated), contact email updated to `support@zaboraa.com`, Google Drive workspace UI removed, and LinkedIn NC2 post drafted.
 
 | Field | Value |
 |---|---|
-| Version | **v2.2 — 13 Nov 2026** (supersedes v2.1, v2.0 and v1; includes Template Normalization & Validation SSOT) |
-| Audited against | Repository codebase (`Zaboraa-12-Fresh`, 13 Nov 2026) |
+| Version | **v2.3 — 2026-12-02** (supersedes v2.2, v2.1, v2.0 and v1; includes 7-screen homepage, dedicated service pages & FAQPage schema) |
+| Audited against | Repository codebase (`Zaboraa-12`, 2 Dec 2026) |
 | Not in the zip | `.env*`, `README`, `.git`. The founder confirmed on 10 Nov 2026 that `vercel.json`, `tsconfig.json` and `.gitignore` **exist in the real repo and work** (they were only missing from the audit zip) |
 
 ---
 
-# 0. v2.0 RECONCILIATION — WHAT CHANGED VS v1 (and why)
+# 0. v2.x RECONCILIATION & CHANGELOG
+
+**v2.3 (2026-12-02) Changelog:**
+- Restructured homepage into a focused 7-screen layout with 3 service path cards at the top (`NC2 on Azure`, `AVS`, `GCVE & VMC`), proof strip (`13+ · 25+ · 6× · 100% Runbook-Driven Cutovers`), NC2 & AVS spotlights, 6-tool workbench grid, 2 featured case studies, and founder + Book Briefing CTA.
+- Added 4 dedicated SEO service landing pages: `/nc2-on-azure` (800+ words), `/azure-vmware-solution` (900+ words), `/azure-vmware-solution-dr` (700+ words), and `/gcve-vmc` hub, each prerendered to static HTML with internal topic-cluster links.
+- Added `FAQPage` JSON-LD structured data in `<head>` and interactive FAQ accordions above the Book Briefing CTA on `/nc2-on-azure` (5 Q&As), `/azure-vmware-solution` (5 Q&As), and `/azure-vmware-solution-dr` (4 Q&As).
+- Expanded `ROUTE_MANIFEST` and `sitemap.xml` to **56 indexable URLs** (`57` manifest entries including `noindex` 404 fallback), updated public contact email to `support@zaboraa.com`, aligned portrait framing to top (`object-top`), removed Google Drive workspace UI, and drafted the LinkedIn NC2 launch post.
 
 | # | v1 said | The code now says | Evidence |
 |---|---|---|---|
@@ -47,7 +53,7 @@
 | Business model | Founder-led advisory (briefing/consultation booking) + free interactive engineering tools used as lead-generation and credibility |
 | Primary CTA | **Book Briefing** / **Book Call** (opens a "Schedule Briefing" modal) |
 | Secondary CTA | **Explore Workbench Tools** (`/tools`) |
-| Contact email (in code) | wasim@zaboraa.com |
+| Contact email (in code) | support@zaboraa.com |
 | Contact phone (in code) | +91 7497624807 |
 | Location (in code) | Pune & Global Advisory |
 
@@ -140,10 +146,14 @@ Zaboraa helps large enterprises (government entities and regulated, high-uptime 
 
 The site is a single-page React app (client-side routing). **All public pages and all tools are open to anonymous visitors** (`publicAccessEnabled: true`, `authRequiredForTools: false`). Only the admin console is protected.
 
-## 3.1 Public routes (30 URLs in the SEO manifest; every one is prerendered to static HTML at build)
+## 3.1 Public routes (56 indexable URLs in `sitemap.xml`; 57 entries in `ROUTE_MANIFEST`, prerendered to static HTML at build)
 | URL path | Page | What it contains |
 |---|---|---|
-| `/` | **Homepage** | Hero (headline, stats, portrait, "Book Briefing", "Explore Workbench Tools"); Cloud Migration Architecture Showcase; Layered Architecture Showcase; Engagement Methodology; discipline cards; Case Studies section; Featured video / knowledge sections |
+| `/` | **Homepage** | Focused 7-screen architecture: Hero + 3 service path cards (`NC2 on Azure`, `AVS`, `GCVE & VMC`), Proof Strip (`13+ · 25+ · 6× · 100% Runbook-Driven Cutovers`), NC2 Spotlight, AVS Section, Free Engineering Tools (3×2 grid), 2 Featured Case Studies, Founder Profile & Book Briefing CTA |
+| `/nc2-on-azure` | **NC2 on Azure Migration** | Dedicated SEO service page (800+ words): Hero, What is NC2 on Azure, 5-step Migration Path, NC2 vs AVS Comparison Table, Proof Card, NC2 Assessment CTA, 5-item FAQ Accordion + `FAQPage` JSON-LD, Book NC2 Briefing CTA |
+| `/azure-vmware-solution` | **Azure VMware Solution (AVS)** | Dedicated SEO service page (900+ words): Hero, What is AVS, 5-step AVS Migration Path, Decoupled ANF Storage Architecture, NSX-T Zero-Trust, Proof Card, AVS Sizing Tool CTA, 5-item FAQ Accordion + `FAQPage` JSON-LD, Book AVS Briefing CTA |
+| `/azure-vmware-solution-dr` | **AVS Disaster Recovery** | Dedicated SEO service page (700+ words): Hero, DR Architecture Overview, RPO/RTO Targets Row, 3-tool DR Comparison Table (SRM, Zerto, JetStream), DR Runbook Approach, DR Planner CTA, Proof Card, 4-item FAQ Accordion + `FAQPage` JSON-LD, Book DR Briefing CTA |
+| `/gcve-vmc` | **GCVE & VMC Architecture Hub** | Dedicated service page covering Google Cloud VMware Engine (GCVE) and VMware Cloud on AWS (VMC) migrations, Interconnect/Direct Connect networking, and external NFS storage decoupling |
 | `/disciplines/:id` | **Discipline detail** (8 ids, see 3.3) | Deep-dive per platform: architecture layers, components, interactive diagrams |
 | `/tools` | **Workbench Hub** | Index of the 6 tools (section 4) |
 | `/tools/sizing` | Node & Storage Sizing Estimator | Tool 1 |
@@ -306,7 +316,7 @@ All 6 are listed on `/tools`, free, run mostly **in the browser** (client-side c
   6. **Hybrid Extension & Burst**: On-premises vSphere to Azure VMware Solution Gen 2 with L2 stretch enabled (`layer2Extension: true`, 4 nodes, RPO 15 / RTO 45 min, Warm Standby DR).
 - **Single Source of Truth (SSOT):** String options centralized in `src/data/templateStrings.ts` and validated via pure ref-backed updates (`wizardStateRef`) with dynamic compatibility fallback guards across all dropdowns.
 - **Input:** Customer name, objective/strategy, source infrastructure, landing-zone & VDI choices, security (NVA/WAF/perimeter), target SDDC sizing, DR RPO/RTO; can import from Tools 1/2.
-- **Output:** Topology blueprint, **BOM Excel** (`<Customer>_Cloud_Architecture_BOM.xlsx`), **4K PNG/JPEG export**, **Blueprint JSON**, shareable save-link, executive summary / dossier, AI-generated blueprint image (downloadable), Google Drive workspace sync.
+- **Output:** Topology blueprint, **BOM Excel** (`<Customer>_Cloud_Architecture_BOM.xlsx`), **4K PNG/JPEG export**, **Blueprint JSON**, shareable save-link, executive summary / dossier, AI-generated blueprint image (downloadable).
 - **Technology:** React wizard + client calculators; `xlsx`, `jszip`, `jsPDF`; **Google Gemini image model** via server route `/api/generate-blueprint` (model `gemini-3.1-flash-image`); Supabase for saved blueprints/feature controls.
 - **Access rule:** AI blueprint generation is controlled by admin setting `blueprintAccessMode` = `everyone` / `signed_in` (default) / `nobody`, enforced server-side.
 - **USP:** One tool that outputs the whole consulting deliverable pack, including AI imagery, from the same data used by the other tools.
@@ -373,7 +383,7 @@ Also: a downloadable **migration runbooks** dataset (HCX cutover for AVS / VMC /
 | Layer | Technology |
 |---|---|
 | Frontend | React 19, TypeScript, Vite 8, Tailwind CSS 4, React Router 7, Motion (animation), lucide-react icons |
-| Rendering model | **Client-side SPA + build-time prerender.** `npm run build` = `vite build && node scripts/prerender.mjs`. The prerender step writes `dist/<route>/index.html` for all 30 manifest routes (own title, description, canonical, OG/Twitter, JSON-LD, H1 + static body; full article body for the 7 case studies) and regenerates `sitemap.xml` and `llms-full.txt`. React then mounts with `createRoot` (static body is replaced on load). |
+| Rendering model | **Client-side SPA + build-time prerender.** `npm run build` = `vite build && node scripts/prerender.mjs`. The prerender step writes `dist/<route>/index.html` for all 56 indexable manifest routes (`57` total entries in `ROUTE_MANIFEST`, own title, description, canonical, OG/Twitter, JSON-LD, H1 + static body; full article body for the 7 case studies and 4 service pages) and regenerates `sitemap.xml` and `llms-full.txt`. React then mounts with `createRoot` (static body is replaced on load). |
 | Backend / API | Vercel serverless functions in `/api`: `generate-blueprint`, `generate-proposal`, `health`, `settings`, `site-content`. Dev-time Vite middleware mirrors `/api/generate-blueprint`. |
 | Database / Auth | **Supabase** (PostgreSQL with Row-Level Security; Supabase Auth with PKCE). Tables: profiles, admins, app_settings, admin_feature_controls, site_content, seo_metadata, briefing_requests, crm_leads, blueprints, generated_images, user_workspaces, audit_logs, admin_notifications. |
 | Auth providers | Google OAuth, Microsoft SSO, email/password, demo mode, offline-vault admin session. A Firebase config is also present in the repo (AI Studio applet origin). |
@@ -419,16 +429,17 @@ Also: a downloadable **migration runbooks** dataset (HCX cutover for AVS / VMC /
 **Important:** the code contains **no explicit keyword list** (an admin SEO panel exists but its data is empty in this repo). The list below is **[DERIVED]** from the site's titles, meta, headings and page content. The site's canonical URL is `https://zaboraa.com/`.
 
 ## 8.1 Meta
-Per-route titles/descriptions are now defined in **`src/seo/routes.ts` (`ROUTE_MANIFEST`, 30 entries)** and injected at build by `scripts/prerender.mjs`. The `index.html` values are only the fallback template.
-- **Home title:** Zaboraa - Enterprise VMware Cloud Architecture
-- **Home description (routes.ts):** Enterprise VMware cloud architecture, AVS, GCVE, and VMC migrations by Wasim Sayyed. Free browser-based tools: RVTools Analyzer, AVS Sizing, NC2 Assessment.
-- **Canonical:** `https://zaboraa.com/` (apex). Full detail and status: `ZABORAA-SEO-MASTER-V2.md` §8, §11.
+Per-route titles/descriptions/JSON-LD are defined in **`src/seo/routes.ts` (`ROUTE_MANIFEST`, 56 indexable URLs / 57 entries)** and injected at build by `scripts/prerender.mjs`. The `index.html` values are only the fallback template.
+- **Home title:** Zaboraa - VMware Cloud Migration: NC2 on Azure, AVS & GCVE
+- **Home description (`routes.ts`):** Enterprise VMware cloud migration by Wasim Sayyed. NC2 on Azure, AVS & GCVE. Free sizing tools, runbook-driven cutovers, 25+ migrations.
+- **Service page titles:** `NC2 on Azure Migration: VMware to Nutanix | Zaboraa` (`/nc2-on-azure`) · `Azure VMware Solution Migration & Architecture | Zaboraa` (`/azure-vmware-solution`) · `AVS Disaster Recovery: SRM Architecture & Drills | Zaboraa` (`/azure-vmware-solution-dr`).
+- **Canonical:** `https://zaboraa.com/` (apex). Full detail and status: `ZABORAA-SEO-MASTER-v3.1.md`.
 
 ## 8.2 Primary keywords
-VMware cloud migration · Azure VMware Solution (AVS) · Google Cloud VMware Engine (GCVE) · VMware Cloud on AWS (VMC) · hyperscaler migration · VMware HCX migration · zero-downtime migration · NSX-T microsegmentation · VMware Site Recovery Manager (SRM) · VMware Cloud Foundation (VCF) · Nutanix NC2 on Azure
+VMware cloud migration · NC2 on Azure migration · Azure VMware Solution (AVS) · AVS migration consultant · AVS disaster recovery · Azure VMware Solution SRM · Google Cloud VMware Engine (GCVE) · VMware Cloud on AWS (VMC) · hyperscaler migration · VMware HCX migration · NSX-T microsegmentation · VMware Site Recovery Manager (SRM) · VMware Cloud Foundation (VCF) · Nutanix NC2 Azure · VMware to Nutanix NC2
 
 ## 8.3 Secondary / long-tail
-RVTools analyzer · RVTools migration readiness · AVS node sizing calculator · VMC node sizing · GCVE sizing · Azure NetApp Files for AVS · Amazon FSx for NetApp ONTAP VMC · external NFS datastore · ExpressRoute FastPath · Global Reach · HCX Network Extension · HCX Mobility Optimized Networking (MON) · HCX Replication-Assisted vMotion (RAV) · HCX Bulk migration · NSX-V to NSX-T migration · NSX Distributed Firewall rules · Aria Operations for Networks (vRNI) · IPFIX flow discovery · VMware DR planner · RPO RTO calculator · vSphere Replication bandwidth · Zerto vs SRM · JetStream DR · Veeam Recovery Orchestrator · Nutanix Move · AHV VirtIO driver injection · VMware to Nutanix migration · Private Services Access GCVE · GCVE BigQuery Vertex AI · Connected VPC ENI · multi-AZ stretched cluster · sovereign private cloud · VCF 5.x SDDC Manager · cloud migration roadmap · hybrid cloud blueprint generator · cloud architecture bill of materials.
+NC2 disaster recovery Azure · Nutanix AHV on Azure · VMware licensing exit Broadcom · AVS architecture · Azure VMware Solution sizing · AVS DR architecture · VMware SRM AVS · RVTools analyzer · RVTools migration readiness · AVS node sizing calculator · VMC node sizing · GCVE sizing · Azure NetApp Files for AVS · Amazon FSx for NetApp ONTAP VMC · external NFS datastore · ExpressRoute FastPath · Global Reach · HCX Network Extension · HCX Mobility Optimized Networking (MON) · HCX Replication-Assisted vMotion (RAV) · HCX Bulk migration · NSX-V to NSX-T migration · NSX Distributed Firewall rules · Aria Operations for Networks (vRNI) · IPFIX flow discovery · VMware DR planner · RPO RTO calculator · vSphere Replication bandwidth · Zerto vs SRM · JetStream DR for AVS · Veeam Recovery Orchestrator · Nutanix Move · AHV VirtIO driver injection · VMware to Nutanix migration · Private Services Access GCVE · GCVE BigQuery Vertex AI · Connected VPC ENI · multi-AZ stretched cluster · sovereign private cloud · VCF 5.x SDDC Manager · cloud migration roadmap · hybrid cloud blueprint generator · cloud architecture bill of materials.
 
 ## 8.4 Brand & authority terms
 Zaboraa · Wasim Sayyed · Principal VMware Architect · VCAP-DCV Design 2023 · VCP-NV 2023 · VCP-DCV 2023 · VMware Cloud Foundation Specialist 2023 · Master Specialist VMware Cloud on AWS 2023 · NCP-CI-Azure 6.10 *(Azure Solutions Architect Expert and Google Cloud Professional Cloud Architect removed — not in code; re-add only if the founder confirms them)*.
@@ -436,16 +447,18 @@ Zaboraa · Wasim Sayyed · Principal VMware Architect · VCAP-DCV Design 2023 ·
 ## 8.5 Audience-intent phrases
 "enterprise VMware migration consultant", "VMware exit strategy", "core banking cloud migration", "healthcare zero-trust microsegmentation", "free cloud sizing tools", "VMware architecture reference diagrams", "VMware troubleshooting runbooks".
 
-## 8.6 SEO note (v2)
-The site is still a client-side React app, but every route is **prerendered to static HTML at build** with its own head tags and an H1 + body, so non-JS crawlers see real content on all 30 URLs. Non-case-study routes currently carry only an H1 and one summary paragraph (thin) — enrichment is planned in SEO Master P4-01. For marketing and AI-video use, rely on **this file** and `/llms-full.txt`.
+## 8.6 SEO note (v2.3)
+The site is a client-side React SPA with **build-time prerendering** that outputs static HTML (`dist/<route>/index.html`) with unique title, meta description, canonical, OG/Twitter tags, structured JSON-LD, and H1 + static body across all **56 indexable URLs** (`sitemap.xml`). The dedicated service pages (`/nc2-on-azure`, `/azure-vmware-solution`, `/azure-vmware-solution-dr`) and 7 case studies carry full rich body copy and `FAQPage` JSON-LD schemas for expanded Google Rich Results. For marketing and AI-video use, rely on **this file** and `/llms-full.txt`.
 
 ---
 
-# 9. MARKETING-READY FACT SHEET (v2.1 — founder decisions D1–D9 applied)
+# 9. MARKETING-READY FACT SHEET (v2.3 — founder decisions D1–D9 applied)
 
 **Approved claims — use these (stated in code or decided by the founder):**
 - **13+ years** enterprise infrastructure (D1) · **25+** hyperscaler migrations executed (D2) · **6** verified certifications (D3 — the 6 listed in §2) · **100% Runbook-Driven Cutovers** (D5) · founder title **Principal VMware Architect** (D4) · brand name **Zaboraa** (D7).
 - 6 free engineering tools (client-side, no login) · 8 architecture disciplines · 7 anonymised case studies · 5 step-by-step tutorials · 14 knowledge-base articles · 6-phase roadmap · works on AVS, VMC, GCVE and Nutanix NC2 on Azure.
+- 4 dedicated SEO service pages (`NC2 on Azure`, `AVS`, `AVS DR`, `GCVE/VMC`) · **56 sitemap URLs** · `FAQPage` schema on `/nc2-on-azure`, `/azure-vmware-solution`, and `/azure-vmware-solution-dr`.
+- LinkedIn NC2 post: technically precise, no filler, targeting CIOs and infrastructure architects (200–250 words, pointing to `/nc2-on-azure`).
 - Case-study facts exactly as in §3.5 (e.g. "14+ Middle East government entities", "RPO 5–15 min / RTO 1–2 hr", "50–100 VMs average, up to 300"). Public disclosure of the anonymised case studies is **approved (D8)**; no client names or logos.
 - /about outcomes (D6) = the latest outcomes taken from the 7 case studies — never the legacy figures.
 
@@ -478,3 +491,37 @@ The site is still a client-side React app, but every route is **prerendered to s
 6. Official keyword / SEO target list confirmation (derived list in §8).
 7. Preferred voice-over tone, music style and video-length conventions.
 8. Whether pricing / engagement packages should ever be mentioned.
+
+---
+
+# 11. HOMEPAGE ARCHITECTURE (v2.3)
+
+Restructured into a focused 7-screen flow (`src/pages/HomePage.tsx`) so enterprise buyers self-select their target migration path immediately:
+
+| Screen | Section | Purpose & Key Elements |
+|---|---|---|
+| **Screen 1** | **Hero + 3 Service Path Cards** | Eyebrow (`EXECUTIVE CLOUD ADVISORY · FOUNDER-LED`), H1 (`Minimal Downtime VMware Cloud & Hyperscaler Migration Authority`), 1-sentence subheadline, 3 side-by-side path cards (`NC2 on Azure Migration` [TRENDING amber] → `/nc2-on-azure`; `Azure VMware Solution (AVS)` → `/azure-vmware-solution`; `GCVE & VMC` → `/gcve-vmc`). |
+| **Screen 2** | **Proof Strip** | Single-row dark stat strip with the 4 verified metrics: `13+ Years Enterprise Infrastructure`, `25+ Hyperscaler Migrations Executed`, `6× Verified Cloud Certifications`, `100% Runbook-Driven Cutovers`. |
+| **Screen 3** | **NC2 on Azure Spotlight** | Most prominent service block: amber badge (`TRENDING SERVICE · NC2 ON AZURE`), 4 bullet outcomes (wave planning, Nutanix Move, RPO 5–15 min / RTO 1–2 hr, NCP-CI-Azure 6.10), terminal migration pipeline diagram, CTA → `/nc2-on-azure`. |
+| **Screen 4** | **Azure VMware Solution (AVS)** | Cyan badge, 4 bullet outcomes (HCX L2 Network Extension, ANF decoupled NFS storage, NSX-T microsegmentation + vRNI IPFIX, free AVS sizing tool), CTA → `/azure-vmware-solution`. |
+| **Screen 5** | **Free Engineering Tools (6 Tools)** | 3×2 dark grid (`RVTools Analyzer`, `AVS Node Sizing`, `NC2 Assessment`, `VMC Node Sizing`, `DR Planner`, `Blueprint Generator`) with `Open Workbench →` CTA linking to `/tools`. |
+| **Screen 6** | **Case Studies (2 Featured)** | Header `Enterprise Migrations Delivered Across 14+ Government Entities`, 2 anonymised case cards (`Middle East Government — Sovereign VMware Private Cloud` & `Middle East Government — Hyperscaler Cloud Evacuation`), link `View all 7 case studies →` (`/case-studies`). |
+| **Screen 7** | **Founder + Book Briefing CTA** | Wasim Sayyed portrait (`object-cover object-top`), title `Founder & Principal VMware Architect`, `Pune & Global Advisory`, 6 certification badge chips, and single dedicated `Zero-Cost Technical Architecture Briefing` (`Book Briefing`) card. |
+
+---
+
+# 12. SERVICE PAGE SPECIFICATIONS (v2.3)
+
+| Route | Component | Target Keywords | FAQ Schema | Key Sections |
+|---|---|---|---|---|
+| `/nc2-on-azure` | `src/pages/NC2OnAzurePage.tsx` | `NC2 on Azure migration`, `Nutanix NC2 Azure`, `VMware to Nutanix NC2`, `NC2 disaster recovery Azure` | `FAQPage` (5 Q&As) | Hero, What is NC2 on Azure (200+ words), 5-Step Migration Path, NC2 vs AVS Comparison Table, Middle East Gov Proof Card, NC2 Assessment Tool CTA, FAQ Accordion (`NC2FAQSection`), Book NC2 Briefing CTA |
+| `/azure-vmware-solution` | `src/pages/AVSPage.tsx` | `Azure VMware Solution migration`, `AVS migration consultant`, `AVS architecture`, `Azure VMware Solution sizing` | `FAQPage` (5 Q&As) | Hero, What is AVS, 5-Step AVS Migration Path, Decoupled ANF Storage Architecture (30–50% node savings), NSX-T Zero-Trust section, Middle East Gov Proof Card, AVS Sizing Tool CTA, FAQ Accordion (`AVSFAQSection`), Book AVS Briefing CTA |
+| `/azure-vmware-solution-dr` | `src/pages/AVSDRPage.tsx` | `AVS disaster recovery`, `Azure VMware Solution SRM`, `AVS DR architecture`, `VMware SRM AVS` | `FAQPage` (4 Q&As) | Hero, DR Architecture Overview, RPO/RTO Targets Row (`5–15 min` / `1–2 hr`), 3-Tool DR Comparison Table (`SRM + vSphere Replication`, `Zerto`, `JetStream DR`), Runbook Approach, DR Planner CTA, Proof Card, FAQ Accordion (`AVSDRFAQSection`), Book DR Briefing CTA |
+| `/gcve-vmc` | `src/pages/GCVEVMCPage.tsx` | `Google Cloud VMware Engine migration`, `VMware Cloud on AWS architecture`, `GCVE`, `VMC` | `Service` + `BreadcrumbList` | Hero, Platform Comparison (`GCVE` vs `VMC`), Network & Storage Coupling (`Private Services Access` / `FSx for NetApp ONTAP`), Tool Links (`/tools`), Book Briefing CTA |
+
+**Common service-page engineering requirements:**
+- Prerendered at build time via `scripts/prerender.mjs` to `dist/<slug>/index.html` with full body text, meta tags, canonical URL, and `<script type="application/ld+json">` structured data (`Organization`, `Service`, `BreadcrumbList`, and `FAQPage` where applicable).
+- Interactive FAQ accordion components (`NC2FAQSection`, `AVSFAQSection`, `AVSDRFAQSection`) placed directly above the bottom Book Briefing CTA section on each page.
+- Accept `onBookBriefing?: () => void` prop so the page's primary booking CTA opens the `BookBriefingModal` seamlessly.
+- Interlinked sibling topic-cluster links connecting `/nc2-on-azure`, `/azure-vmware-solution`, `/azure-vmware-solution-dr`, `/gcve-vmc`, `/tools`, and `/case-studies`.
+

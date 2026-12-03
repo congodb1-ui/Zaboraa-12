@@ -72,6 +72,6 @@ describe('About Me Page & Admin Customization Suite', () => {
     }
 
     expect(about?.contactDetails?.phone).toBe('+91 7497624807');
-    expect(about?.contactDetails?.email).toBe('wasim@zaboraa.com');
+    expect(about?.contactDetails?.email).toBe('support@zaboraa.com');
   });
 });

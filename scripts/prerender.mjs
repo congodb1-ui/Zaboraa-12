@@ -94,16 +94,16 @@ function renderRelatedLinks() {
           <a href="/tools/design-generator" style="color:#cbd5e1;text-decoration:none;">• Blueprint Generator</a>
         </div>
         <div>
-          <strong style="color:#38bdf8;">Core Disciplines</strong><br/>
-          <a href="/disciplines/avs" style="color:#cbd5e1;text-decoration:none;">• Azure VMware Solution</a><br/>
-          <a href="/disciplines/nutanix-nc2-azure" style="color:#cbd5e1;text-decoration:none;">• Nutanix NC2 on Azure</a><br/>
-          <a href="/disciplines/gcve" style="color:#cbd5e1;text-decoration:none;">• Google Cloud VMware Engine</a><br/>
-          <a href="/disciplines/vmc-dr" style="color:#cbd5e1;text-decoration:none;">• VMC on AWS & DR</a><br/>
+          <strong style="color:#38bdf8;">Core Solutions &amp; Disciplines</strong><br/>
+          <a href="/nc2-on-azure" style="color:#cbd5e1;text-decoration:none;">• NC2 on Azure Migration</a><br/>
+          <a href="/azure-vmware-solution" style="color:#cbd5e1;text-decoration:none;">• Azure VMware Solution (AVS)</a><br/>
+          <a href="/azure-vmware-solution-dr" style="color:#cbd5e1;text-decoration:none;">• AVS Disaster Recovery (SRM)</a><br/>
+          <a href="/gcve-vmc" style="color:#cbd5e1;text-decoration:none;">• GCVE &amp; VMC on AWS</a><br/>
           <a href="/disciplines/nsx" style="color:#cbd5e1;text-decoration:none;">• NSX-T Microsegmentation</a><br/>
           <a href="/disciplines/hcx" style="color:#cbd5e1;text-decoration:none;">• VMware HCX Mobility</a>
         </div>
         <div>
-          <strong style="color:#38bdf8;">Runbooks & Guidance</strong><br/>
+          <strong style="color:#38bdf8;">Runbooks &amp; Guidance</strong><br/>
           <a href="/case-studies" style="color:#cbd5e1;text-decoration:none;">• Case Studies Catalog</a><br/>
           <a href="/roadmap" style="color:#cbd5e1;text-decoration:none;">• 6-Phase Migration Roadmap</a><br/>
           <a href="/resources/kb" style="color:#cbd5e1;text-decoration:none;">• Troubleshooting Knowledge Base</a><br/>
@@ -238,14 +238,33 @@ function generateHomeBody(route) {
   return `
     <div class="prerender-page" style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.6;color:#e2e8f0;">
       <div style="font-size:11px;font-family:monospace;color:#38bdf8;text-transform:uppercase;margin-bottom:8px;">
-        Zaboraa · Founder-Led Enterprise VMware Advisory
+        EXECUTIVE CLOUD ADVISORY · FOUNDER-LED
       </div>
       <h1 style="font-size:36px;font-weight:800;color:#ffffff;line-height:1.2;margin:0 0 16px 0;">
         ${escapeHtml(route.h1)}
       </h1>
-      <p style="font-size:16px;color:#cbd5e1;margin-bottom:28px;">
-        ${escapeHtml(route.summary)}
+      <p style="font-size:16px;color:#cbd5e1;margin-bottom:24px;">
+        Architecting mission-critical enterprise cloud evacuations and automated disaster recovery across Azure AVS, Nutanix NC2, AWS VMC, and Google Cloud GCVE.
       </p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:28px;">
+        <div style="background:#0f172a;border:1px solid #f59e0b;border-radius:10px;padding:18px;">
+          <div style="font-size:11px;font-family:monospace;color:#fbbf24;text-transform:uppercase;margin-bottom:6px;">TRENDING</div>
+          <h2 style="font-size:18px;color:#ffffff;margin:0 0 8px 0;">NC2 on Azure Migration</h2>
+          <p style="font-size:13px;color:#cbd5e1;margin:0 0 10px 0;">VMware workloads to <a href="/nc2-on-azure" style="color:#22d3ee;">NC2 on Azure migration</a>. Runbook-driven wave planning and DR.</p>
+          <a href="/nc2-on-azure" style="color:#fbbf24;font-size:13px;font-weight:600;text-decoration:none;">Explore NC2 Path →</a>
+        </div>
+        <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:18px;">
+          <h2 style="font-size:18px;color:#ffffff;margin:0 0 8px 0;">Azure VMware Solution (AVS)</h2>
+          <p style="font-size:13px;color:#cbd5e1;margin:0 0 10px 0;">Lift-and-shift VMware to <a href="/azure-vmware-solution" style="color:#22d3ee;">Azure VMware Solution</a>. HCX migration, NSX-T zero-trust, ANF storage.</p>
+          <a href="/azure-vmware-solution" style="color:#22d3ee;font-size:13px;font-weight:600;text-decoration:none;">Explore AVS Path →</a>
+        </div>
+        <div style="background:#0f172a;border:1px solid #334155;border-radius:10px;padding:18px;">
+          <h2 style="font-size:18px;color:#ffffff;margin:0 0 8px 0;">GCVE &amp; VMC</h2>
+          <p style="font-size:13px;color:#cbd5e1;margin:0 0 10px 0;">Google Cloud VMware Engine and VMware Cloud on AWS architecture and migration.</p>
+          <a href="/gcve-vmc" style="color:#22d3ee;font-size:13px;font-weight:600;text-decoration:none;">Explore GCVE/VMC →</a>
+        </div>
+      </div>
 
       <div style="background:#0f172a;border:1px solid #1e293b;border-radius:12px;padding:24px;margin-bottom:32px;">
         <h2 style="font-size:14px;color:#38bdf8;font-family:monospace;text-transform:uppercase;margin:0 0 16px 0;">
@@ -1201,6 +1220,287 @@ function generateTutorialArticleBody(tut) {
       </div>
 
       ${renderRelatedLinks()}
+    </div>
+  `;
+}
+
+function generateNC2Body(route) {
+  return `
+    <article class="prerender-page" style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.65;color:#e2e8f0;">
+      ${renderBreadcrumb([
+        { label: 'Home', url: '/' },
+        { label: 'NC2 on Azure Migration', url: '/nc2-on-azure' }
+      ])}
+
+      <div style="font-size:11px;font-family:monospace;color:#fbbf24;text-transform:uppercase;margin-bottom:8px;">
+        TRENDING: NC2 on Azure · NCP-CI-Azure 6.10 · 13+ Years · 25+ Migrations
+      </div>
+
+      <h1 style="font-size:34px;font-weight:800;color:#ffffff;line-height:1.2;margin:0 0 16px 0;">
+        ${escapeHtml(route.h1)}
+      </h1>
+
+      <p style="font-size:16px;color:#cbd5e1;margin-bottom:28px;">
+        Runbook-driven VMware workload migration to Nutanix Cloud Clusters (NC2) on Microsoft Azure. Minimal downtime. Certified architecture by Wasim Sayyed, NCP-CI-Azure 6.10.
+      </p>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">What Is Nutanix Cloud Clusters (NC2) on Azure?</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          Nutanix Cloud Clusters (NC2) on Azure is an enterprise cloud infrastructure service that runs Nutanix AOS software directly on dedicated Microsoft Azure bare-metal nodes, allowing VMware workloads to migrate onto the Nutanix AHV hypervisor while running natively inside an Azure region. Unlike nested virtualization platforms, NC2 operates with single-tenant bare-metal isolation, Distributed Storage Fabric (DSF) data locality, and direct Azure Virtual Network integration through native Azure VNet flow routing and ExpressRoute circuits.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;">
+          NC2 differs fundamentally from Azure VMware Solution (AVS) in both hypervisor architecture and licensing economics. While AVS runs VMware vSphere, vSAN, and NSX-T for lift-and-shift continuity, NC2 replaces the ESXi stack with Nutanix AHV—making it the preferred architectural path for organisations seeking a structured exit from VMware licensing following the Broadcom acquisition. Using Nutanix Move as the orchestration and replication engine, engineering teams pre-seed virtual machine disks asynchronously over ExpressRoute, inject VirtIO storage and network drivers automatically, and execute deterministic maintenance-window cutovers with zero business-hour downtime and full NC2 disaster recovery protection on Azure.
+        </p>
+      </section>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">VMware to Nutanix NC2 on Azure Migration Path</h2>
+        <ol style="padding-left:20px;font-size:14px;color:#cbd5e1;line-height:1.8;">
+          <li><strong>Stage 01 — Discovery &amp; RVTools Analysis:</strong> Inventory on-prem VMware VMs, storage, and networking using RVTools. Identify compatibility issues with AHV by auditing virtual hardware versions, multi-writer flags, physical-mode RDMs, legacy E1000 vNICs, and snapshot chains prior to wave sequencing.</li>
+          <li><strong>Stage 02 — NC2 Cluster Sizing:</strong> Size the Nutanix NC2 bare-metal node count across Azure AN36, AN36P, AN64, and AN100 hardware profiles using CPU, RAM, and storage projections. Account for Distributed Storage Fabric (DSF) RF2 or RF3 redundancy overhead, N+1 failover headroom, and multi-year growth.</li>
+          <li><strong>Stage 03 — Nutanix Move Migration:</strong> Use Nutanix Move to replicate VMs asynchronously from VMware vSphere to Nutanix AHV. Pre-seed initial data transfers over ExpressRoute, automate VirtIO driver injection and SCSI controller translation, and execute cutover inside a bounded maintenance window with minimal disruption.</li>
+          <li><strong>Stage 04 — NSX-T / VNet Integration:</strong> Connect migrated NC2 workloads to Azure VNet using VNet peering or ExpressRoute gateways. Align Nutanix Flow Virtual Networking overlays with Azure Route Server and enterprise security group enforcement.</li>
+          <li><strong>Stage 05 — DR Validation:</strong> Configure SRM or Zerto (alongside Nutanix Leap orchestration) for NC2 workloads. Execute non-disruptive test failovers, verify DNS and IP orchestration, and certify SLA compliance achieving RPO 5–15 min / RTO 1–2 hr.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">NC2 on Azure vs Azure VMware Solution (AVS)</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#ffffff;text-align:left;">Dimension</th>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#fbbf24;text-align:left;">NC2 on Azure</th>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#22d3ee;text-align:left;">Azure VMware Solution (AVS)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">Hypervisor</td><td style="border:1px solid #334155;padding:8px 12px;">Nutanix AHV</td><td style="border:1px solid #334155;padding:8px 12px;">VMware vSphere</td></tr>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">VMware license required</td><td style="border:1px solid #334155;padding:8px 12px;">No (exit VMware licensing)</td><td style="border:1px solid #334155;padding:8px 12px;">Yes (included in service price)</td></tr>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">Best for</td><td style="border:1px solid #334155;padding:8px 12px;">VMware license exit, Nutanix-native workloads</td><td style="border:1px solid #334155;padding:8px 12px;">Pure lift-and-shift, keeping vSphere tools</td></tr>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">Storage model</td><td style="border:1px solid #334155;padding:8px 12px;">Nutanix DSF (distributed storage fabric)</td><td style="border:1px solid #334155;padding:8px 12px;">vSAN or Azure NetApp Files</td></tr>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">Migration tool</td><td style="border:1px solid #334155;padding:8px 12px;">Nutanix Move</td><td style="border:1px solid #334155;padding:8px 12px;">VMware HCX</td></tr>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">Zaboraa certified</td><td style="border:1px solid #334155;padding:8px 12px;">NCP-CI-Azure 6.10</td><td style="border:1px solid #334155;padding:8px 12px;">VCAP-DCV Design 2023</td></tr>
+          </tbody>
+        </table>
+        <p style="font-size:14px;color:#cbd5e1;">
+          Need to retain vSphere tooling in Azure instead of replatforming to AHV? Review our dedicated <a href="/azure-vmware-solution" style="color:#22d3ee;">Azure VMware Solution</a> architecture path and ANF storage decoupling model.
+        </p>
+      </section>
+
+      <section style="margin-bottom:32px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;">
+        <h2 style="font-size:20px;color:#ffffff;margin-bottom:8px;">Middle East Government Entity — NC2 Architecture</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
+          50–100 VMs migrated · Zero business-hour downtime · RPO 5–15 min / RTO 1–2 hr · Anonymised by policy.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
+          Delivered sovereign workload mobility from legacy on-premises vSphere clusters onto redundant bare-metal infrastructure with deterministic pre-checks, segmented management planes, and tested disaster recovery orchestration validated across formal change-board drills. Upload your RVTools export to the free <a href="/tools/nutanix-nc2-assessment" style="color:#22d3ee;">NC2 Assessment Tool</a> on <a href="/tools#nc2" style="color:#22d3ee;">/tools#nc2</a> or book a zero-cost NC2 architecture briefing directly with Wasim Sayyed.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin:0;">
+          Direct access to Principal Architect Wasim Sayyed—no sales team, NDA protected, covering AN36/AN36P/AN64 node sizing, ExpressRoute and Azure VNet peering validation, Nutanix Move wave sequencing, and repeatable production cutover runbooks tailored to regulated financial, healthcare, and public-sector enterprises.
+        </p>
+      </section>
+
+      ${renderRelatedLinks()}
+    </article>
+  `;
+}
+
+function generateAVSBody(route) {
+  return `
+    <article class="prerender-page" style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.65;color:#e2e8f0;">
+      ${renderBreadcrumb([
+        { label: 'Home', url: '/' },
+        { label: 'Azure VMware Solution', url: '/azure-vmware-solution' }
+      ])}
+
+      <div style="font-size:11px;font-family:monospace;color:#38bdf8;text-transform:uppercase;margin-bottom:8px;">
+        ENTERPRISE MIGRATION · AZURE VMWARE SOLUTION · VCAP-DCV DESIGN 2023
+      </div>
+
+      <h1 style="font-size:34px;font-weight:800;color:#ffffff;line-height:1.2;margin:0 0 16px 0;">
+        ${escapeHtml(route.h1)}
+      </h1>
+
+      <p style="font-size:16px;color:#cbd5e1;margin-bottom:28px;">
+        Lift-and-shift VMware workloads to Azure VMware Solution with zero business-hour downtime. HCX migration, NSX-T zero-trust, ANF decoupled storage — architected by Wasim Sayyed, VCAP-DCV Design 2023.
+      </p>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">What Is Azure VMware Solution (AVS)?</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          Azure VMware Solution (AVS) is a Microsoft first-party service that delivers dedicated, single-tenant Azure bare-metal clusters running full VMware vSphere, vSAN, and NSX-T directly inside global Azure regions. Because the underlying hypervisor, virtual hardware semantics, and vCenter APIs mirror an on-premises enterprise SDDC, organisations migrate critical virtual machines into Azure without re-platforming, rewriting automation scripts, or re-architecting operating systems.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          Using ExpressRoute FastPath and Global Reach transit, AVS establishes deterministic low-latency connectivity back to on-premises datacenters while placing workloads on the same internal backbone as native Azure Virtual Networks, Azure NetApp Files, and PaaS data platforms. VMware HCX serves as the standard workload mobility engine—stretching Layer-2 VLAN segments safely during phased cutovers so production services transition with minimal disruption and consistent operational governance.
+        </p>
+        <p style="font-size:14px;color:#fbbf24;">
+          Considering a VMware license exit? See our <a href="/nc2-on-azure" style="color:#fbbf24;">NC2 on Azure</a> path →
+        </p>
+      </section>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">Zaboraa AVS Migration Path</h2>
+        <ol style="padding-left:20px;font-size:14px;color:#cbd5e1;line-height:1.8;">
+          <li><strong>Step 01 — RVTools Discovery:</strong> Analyse on-prem VMware inventory for AVS compatibility. Identify vSAN storage requirements and NSX-T dependency mapping using Aria Operations for Networks (vRNI) IPFIX flow discovery across application tiers and shared services.</li>
+          <li><strong>Step 02 — AVS Cluster Sizing:</strong> Size AV36P, AV52, or AV64 node count using CPU, RAM, and vSAN storage projections. Decouple external storage using Azure NetApp Files (ANF) to prevent cluster over-provisioning and preserve host economics.</li>
+          <li><strong>Step 03 — HCX Migration:</strong> Deploy HCX Connector on-prem and HCX Cloud in AVS. Use Replication-Assisted vMotion (RAV) for Tier-0 VMs, Bulk migration for standard workloads, and extend Layer-2 networks safely with HCX Network Extension (NE).</li>
+          <li><strong>Step 04 — NSX-T Microsegmentation:</strong> Discover east-west traffic flows before cutover using vRNI IPFIX. Convert verified application flows into NSX-T Distributed Firewall (DFW) rules and apply zero-trust segmentation by workload tier.</li>
+          <li><strong>Step 05 — DR &amp; Validation:</strong> Configure VMware Site Recovery Manager (SRM) between on-prem and AVS (or AVS-to-AVS across regions). Run non-disruptive test failover targeting RPO 5–15 min / RTO 1–2 hr. See our dedicated <a href="/azure-vmware-solution-dr" style="color:#22d3ee;">disaster recovery architecture</a>.</li>
+        </ol>
+      </section>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">Decoupled Storage: Prevent AVS Cluster Over-Provisioning</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          The most common and costly Azure VMware Solution sizing mistake is landing all virtual machine capacity on local vSAN disk groups inside bare-metal AV36P or AV52 hosts. Because vSAN ties raw NVMe capacity directly to physical ESXi node count, storage-heavy file servers, historical SQL archives, and backup repositories force teams to purchase extra bare-metal nodes solely for disk space—leaving expensive CPU cores and memory heavily underutilised.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          Zaboraa&apos;s reference architecture avoids cluster over-provisioning by decoupling bulk storage onto Azure NetApp Files (ANF) mounted directly as an external NFSv3 datastore inside AVS. Separating the storage scaling axis from the compute scaling axis reduces required bare-metal node count by 30–50% in storage-intensive environments while keeping sub-millisecond datastore performance. The exact same technique applies cleanly to AWS VMC deployments using Amazon FSx for NetApp ONTAP.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;">
+          During architecture briefings, every cluster design models vSAN slack space, FTT=1 or FTT=2 RAID policy overhead, ANF capacity pool throughput tiers (Standard, Premium, Ultra), and Azure ExpressRoute FastPath MTU paths so production deployments avoid late-stage redesigns.
+        </p>
+      </section>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">NSX-T Microsegmentation Before, During, and After Migration</h2>
+        <ul style="padding-left:20px;font-size:14px;color:#cbd5e1;line-height:1.8;">
+          <li><strong>Pre-migration:</strong> Use vRNI IPFIX flow discovery to map all east-west traffic before writing a single DFW rule, isolating legacy database dependencies and shared Active Directory flows.</li>
+          <li><strong>During migration:</strong> Extend NSX-T segments to on-prem via HCX Network Extension to maintain policy continuity and predictable routing across multi-wave cutovers.</li>
+          <li><strong>Post-migration:</strong> Enforce zero-trust security by application tier using VCP-NV 2023 certified Distributed Firewall policies, eliminating lateral threat movement inside the Azure SDDC.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:32px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;">
+        <h2 style="font-size:20px;color:#ffffff;margin-bottom:8px;">Middle East Government — AVS Sovereign Cloud Migration</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
+          100–300 VMs · HCX RAV migration · NSX-T zero-trust enforced · Zero business-hour downtime · Anonymised by policy.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
+          Across sovereign public-sector migration programmes, standardised pre-migration discovery using RVTools and Aria Operations for Networks eliminated hidden East-West firewall breaks and storage sizing surprises prior to ExpressRoute FastPath turn-up. By pairing HCX Replication-Assisted vMotion for latency-sensitive databases with Bulk migration waves and decoupled Azure NetApp Files NFS storage, each department transitioned inside approved maintenance windows without disrupting citizen services.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin:0;">
+          Calculate your own cluster sizing with the free <a href="/tools#avs" style="color:#22d3ee;">AVS Node Sizing Calculator</a> on <a href="/tools/sizing" style="color:#22d3ee;">/tools/sizing</a> or schedule a zero-cost AVS architecture briefing directly with Wasim Sayyed—no sales team, NDA protected, covering AV36P/AV52/AV64 sizing, ANF decoupling, and HCX migration wave planning.
+        </p>
+      </section>
+
+      ${renderRelatedLinks()}
+    </article>
+  `;
+}
+
+function generateAVSDRBody(route) {
+  return `
+    <article class="prerender-page" style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.65;color:#e2e8f0;">
+      ${renderBreadcrumb([
+        { label: 'Home', url: '/' },
+        { label: 'AVS Disaster Recovery', url: '/azure-vmware-solution-dr' }
+      ])}
+
+      <div style="font-size:11px;font-family:monospace;color:#fb7185;text-transform:uppercase;margin-bottom:8px;">
+        MISSION CRITICAL · DR &amp; RESILIENCE · 100% RUNBOOK-DRIVEN CUTOVERS
+      </div>
+
+      <h1 style="font-size:34px;font-weight:800;color:#ffffff;line-height:1.2;margin:0 0 16px 0;">
+        ${escapeHtml(route.h1)}
+      </h1>
+
+      <p style="font-size:16px;color:#cbd5e1;margin-bottom:28px;">
+        Architect, validate, and automate disaster recovery for AVS workloads using VMware Site Recovery Manager (SRM), vSphere Replication, and runbook-driven failover. Engineered by Wasim Sayyed.
+      </p>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">AVS Disaster Recovery Architecture Overview</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          Azure VMware Solution disaster recovery is typically architected using VMware Site Recovery Manager (SRM) paired with vSphere Replication, deployed either as an on-premises-to-AVS standby topology during initial cloud transition or as a dedicated AVS-to-AVS pairing across geographically separated Azure regions for sovereign cloud resilience. Integrating directly with your <a href="/azure-vmware-solution" style="color:#22d3ee;">AVS migration architecture</a>, SRM orchestrates planned migrations and unplanned emergency failovers in strict priority groups that respect database-before-application RTO sequencing.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:14px;">
+          vSphere Replication executes continuous delta block synchronization over ExpressRoute or encrypted VPN circuits, supporting deterministic 5–15 minute RPO commitments and 1–2 hour RTO recovery windows without array-specific hardware lock-in. When Tier-0 financial or transactional workloads demand sub-minute recovery point objectives, Zerto for AVS or Microsoft-integrated JetStream DR replaces standard replication appliances. Every recovery plan is validated through scheduled non-disruptive test failovers inside isolated NSX-T test bubble networks.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;">
+          Proper AVS SRM architecture separates replication control-plane traffic from workload East-West routes, pre-validates recovery VM IP re-mapping rules against NSX-T Tier-1 gateways, and documents exact ExpressRoute Gateway and Global Reach failover behaviours inside formal operational runbooks. Pre-staging DNS TTL reductions, Active Directory trust validation, and storage protection group priorities ensures predictable failover and failback execution long before a real incident occurs.
+        </p>
+      </section>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">AVS Disaster Recovery Options Comparison</h2>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#ffffff;text-align:left;">Tool</th>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#fb7185;text-align:left;">RPO</th>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#22d3ee;text-align:left;">RTO</th>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#ffffff;text-align:left;">Best for</th>
+              <th style="border:1px solid #334155;padding:8px 12px;background:#0f172a;color:#ffffff;text-align:left;">Zaboraa note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">VMware SRM + vSphere Replication</td><td style="border:1px solid #334155;padding:8px 12px;">5–15 min</td><td style="border:1px solid #334155;padding:8px 12px;">1–2 hr</td><td style="border:1px solid #334155;padding:8px 12px;">Standard AVS DR</td><td style="border:1px solid #334155;padding:8px 12px;">Recommended for most deployments; native SRM integration</td></tr>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">Zerto for AVS</td><td style="border:1px solid #334155;padding:8px 12px;">&lt;1 min</td><td style="border:1px solid #334155;padding:8px 12px;">&lt;15 min</td><td style="border:1px solid #334155;padding:8px 12px;">Financial/transactional</td><td style="border:1px solid #334155;padding:8px 12px;">Higher RPO precision, journal-based; higher cost</td></tr>
+            <tr><td style="border:1px solid #334155;padding:8px 12px;">JetStream DR for AVS</td><td style="border:1px solid #334155;padding:8px 12px;">Near-zero</td><td style="border:1px solid #334155;padding:8px 12px;">Minutes</td><td style="border:1px solid #334155;padding:8px 12px;">Tier-0 app protection</td><td style="border:1px solid #334155;padding:8px 12px;">Microsoft-partnered; built into AVS marketplace</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">Runbook-Driven Failover: No Heroics, No Guesswork</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:12px;">
+          With 13+ years of enterprise infrastructure delivery and 25+ hyperscaler migrations executed, resilience depends on repeatable engineering documentation rather than emergency improvisation during high-severity outages.
+        </p>
+        <ul style="padding-left:20px;font-size:14px;color:#cbd5e1;line-height:1.8;">
+          <li>Every failover step is pre-documented in a numbered operational runbook, tested quarterly in non-disruptive bubble mode with verifiable recovery timings.</li>
+          <li>SRM recovery plans enforce strict startup priority sequencing: database tier before middleware application tier before external presentation tier.</li>
+          <li>WAN delta change rates are modelled before cutover using the free <a href="/tools#dr" style="color:#22d3ee;">DR Planner tool on /tools</a> to validate ExpressRoute replication bandwidth against strict RPO targets.</li>
+        </ul>
+      </section>
+
+      <section style="margin-bottom:32px;background:#0f172a;border:1px solid #334155;border-radius:10px;padding:20px;">
+        <h2 style="font-size:20px;color:#ffffff;margin-bottom:8px;">Middle East Government — AVS DR Validation</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
+          RPO 5–15 min / RTO 1–2 hr achieved · SRM non-disruptive test failover completed · Zero business-hour impact · Anonymised by policy.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:10px;">
+          In production sovereign deployments, SRM recovery plans protected mission-critical virtual machines across multi-tier database, middleware, and presentation workloads with formal six-monthly failover and failback rehearsals inside air-gapped NSX-T test bubbles without interrupting active citizen services or altering production DNS records.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;margin:0;">
+          Detailed change-board sign-off artefacts, actual RTO timings, and delta replication bandwidth logs were archived after every drill. Book a zero-cost DR architecture briefing directly with Principal VMware Architect Wasim Sayyed—direct access with no sales team, NDA protected—to establish your RPO/RTO target, replication engine selection across SRM, Zerto, or JetStream DR, and ExpressRoute replication bandwidth sizing model.
+        </p>
+      </section>
+
+      ${renderRelatedLinks()}
+    </article>
+  `;
+}
+
+function generateGCVEVMCBody(route) {
+  return `
+    <article class="prerender-page" style="max-width:960px;margin:0 auto;padding:40px 20px;font-family:sans-serif;line-height:1.65;color:#e2e8f0;">
+      ${renderBreadcrumb([
+        { label: 'Home', url: '/' },
+        { label: 'GCVE & VMC', url: '/gcve-vmc' }
+      ])}
+
+      <h1 style="font-size:34px;font-weight:800;color:#ffffff;line-height:1.2;margin:0 0 16px 0;">
+        ${escapeHtml(route.h1)}
+      </h1>
+
+      <p style="font-size:16px;color:#cbd5e1;margin-bottom:28px;">
+        ${escapeHtml(route.summary)}
+      </p>
+
+      <section style="margin-bottom:32px;">
+        <h2 style="font-size:24px;color:#ffffff;margin-bottom:12px;">GCVE vs VMware Cloud on AWS Architecture</h2>
+        <p style="font-size:14px;color:#cbd5e1;margin-bottom:12px;">
+          Deploy native VMware vSphere SDDC clusters on <a href="/disciplines/gcve" style="color:#22d3ee;">Google Cloud VMware Engine (GCVE)</a> with Private Services Access peering and Google Cloud NetApp Volumes, or on <a href="/disciplines/vmc-dr" style="color:#22d3ee;">VMware Cloud on AWS (VMC)</a> using Stretched Clusters, Connected VPC Elastic Network Interfaces, and Amazon FSx for NetApp ONTAP.
+        </p>
+        <p style="font-size:14px;color:#cbd5e1;">
+          For Azure targets, compare <a href="/azure-vmware-solution" style="color:#22d3ee;">Azure VMware Solution</a> and <a href="/nc2-on-azure" style="color:#22d3ee;">NC2 on Azure migration</a>, or model host counts in the <a href="/tools/sizing" style="color:#22d3ee;">Node &amp; Storage Sizing Estimator</a>.
+        </p>
+      </section>
+
+      ${renderRelatedLinks()}
     </article>
   `;
 }
@@ -1295,6 +1595,14 @@ for (const route of ROUTE_MANIFEST) {
   let bodyContent = '';
   if (route.path === '/') {
     bodyContent = generateHomeBody(route);
+  } else if (route.path === '/nc2-on-azure') {
+    bodyContent = generateNC2Body(route);
+  } else if (route.path === '/azure-vmware-solution') {
+    bodyContent = generateAVSBody(route);
+  } else if (route.path === '/azure-vmware-solution-dr') {
+    bodyContent = generateAVSDRBody(route);
+  } else if (route.path === '/gcve-vmc') {
+    bodyContent = generateGCVEVMCBody(route);
   } else if (route.path === '/tools') {
     bodyContent = generateToolsHubBody(route);
   } else if (route.path.startsWith('/tools/')) {
@@ -1489,7 +1797,7 @@ Six phases: RVTools discovery, HCX fleet provisioning, live L2 extension, wave m
 ## Contact
 - Website: https://zaboraa.com
 - Location: Pune, Maharashtra, India
-- Email: wasim@zaboraa.com
+- Email: support@zaboraa.com
 - Founder LinkedIn: https://www.linkedin.com/in/wasim-sayyed-8b857714b/
 - Company LinkedIn: https://www.linkedin.com/company/145341200/
 `;

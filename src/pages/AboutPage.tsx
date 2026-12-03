@@ -39,7 +39,7 @@ export const AboutPage: React.FC = () => {
 
   const phoneDisplay = contactDetails.phone || founder.phone || '+91 7497624807';
   const locationDisplay = contactDetails.location || founder.location || 'Pune & Global Advisory';
-  const emailDisplay = contactDetails.email || founder.email || 'wasim@zaboraa.com';
+  const emailDisplay = contactDetails.email || founder.email || 'support@zaboraa.com';
   const linkedInPersonal = contactDetails.linkedInPersonal || 'https://www.linkedin.com/in/wasim-sayyed-8b857714b/';
   const linkedInCompany = contactDetails.linkedInCompany || 'https://www.linkedin.com/company/zaboraa/';
 
@@ -89,7 +89,8 @@ export const AboutPage: React.FC = () => {
                     height={256}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="w-full h-full object-cover transition-transform duration-300 group-hover/avatar:scale-105"
+                    style={{ objectPosition: founder.photoStyle?.objectPosition || 'top' }}
+                    className="w-full h-full object-cover object-top transition-transform duration-300 group-hover/avatar:scale-105"
                     onError={(e) => {
                       const target = e.currentTarget;
                       if (target.src && !target.src.endsWith('/assets/images/Wasim-Pic-02.webp')) {
@@ -138,10 +139,10 @@ export const AboutPage: React.FC = () => {
               <div className="flex items-center gap-1.5">
                 <Mail className="w-4 h-4 text-cyan-400 shrink-0" />
                 <a
-                  href={`mailto:${founder.email || 'wasim@zaboraa.com'}`}
+                  href={`mailto:${emailDisplay}`}
                   className="hover:text-cyan-400 transition-colors font-mono"
                 >
-                  {founder.email || 'wasim@zaboraa.com'}
+                  {emailDisplay}
                 </a>
               </div>
             </div>

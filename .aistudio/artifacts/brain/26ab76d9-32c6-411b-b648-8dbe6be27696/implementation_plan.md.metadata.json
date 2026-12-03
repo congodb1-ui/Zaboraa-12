@@ -1,6 +1,0 @@
-{
-  "summary": "Comprehensive implementation plan for multi-vendor firewall architecture (independent external and internal firewalls), optional NSX Distributed Firewall (DFW), external application publishing (including configurable VAP platform), load balancing (NSX LB vs VMware Avi), interactive 6-path traffic-flow editor, sticky Architecture Summary rail, instant scroll-to-top on step navigation, and homepage hero spacing tightening.",
-  "updatedAt": "2026-10-17T03:30:43.326578619Z",
-  "requestFeedback": true,
-  "userFacing": true
-}

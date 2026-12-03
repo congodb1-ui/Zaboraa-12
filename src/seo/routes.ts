@@ -137,7 +137,7 @@ export const ROUTE_MANIFEST: RouteSeoEntry[] = [
             'name': 'What RPO and RTO can NC2 on Azure disaster recovery achieve?',
             'acceptedAnswer': {
               '@type': 'Answer',
-              'text': 'With a properly architected DR solution on NC2 — using VMware SRM, Zerto, or Nutanix Leap — target RPO of 5–15 minutes and RTO of 1–2 hours is achievable for enterprise workloads. These targets are validated through non-disruptive test failover drills before go-live.'
+              'text': 'With a properly architected DR solution on NC2 — using Nutanix Leap or Zerto — target RPO of 5–15 minutes and RTO of 1–2 hours is achievable for enterprise workloads. These targets are validated through non-disruptive test failover drills before go-live.'
             }
           }
         ]

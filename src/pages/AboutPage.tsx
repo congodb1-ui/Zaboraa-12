@@ -70,10 +70,7 @@ export const AboutPage: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Left Column: Portrait, Contact, Connect & Credentials (5 Cols) */}
         <aside className="lg:col-span-5 space-y-6">
-          <div
-            data-theme-container="dark"
-            className="dark-card dark-feature-container relative rounded-2xl border border-slate-800 bg-slate-900/95 p-6 sm:p-8 shadow-2xl backdrop-blur-md overflow-hidden text-center flex flex-col items-center"
-          >
+          <div className="relative rounded-2xl border border-slate-800 bg-slate-900/95 p-6 sm:p-8 shadow-2xl backdrop-blur-md overflow-hidden text-center flex flex-col items-center">
             {/* Circular Avatar Framing */}
             <div
               className={`relative group/avatar ${isAdmin ? 'cursor-pointer' : ''}`}

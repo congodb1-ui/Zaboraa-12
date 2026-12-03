@@ -253,17 +253,17 @@ describe('User-Linked Persistence & Generated Images RLS Isolation', () => {
   });
 });
 
-describe('Default Dark Mode Application Theme', () => {
-  it('defaults theme to dark when no preference is saved in localStorage', () => {
+describe('Default Light Mode Application Theme', () => {
+  it('defaults theme to light when no preference is saved in localStorage', () => {
     function resolveInitialTheme(stored: string | null): 'dark' | 'light' {
       if (stored === 'light' || stored === 'dark') {
         return stored;
       }
-      return 'dark'; // Strict requirement: default to dark
+      return 'light';
     }
 
-    expect(resolveInitialTheme(null)).toBe('dark');
-    expect(resolveInitialTheme(undefined as any)).toBe('dark');
+    expect(resolveInitialTheme(null)).toBe('light');
+    expect(resolveInitialTheme(undefined as any)).toBe('light');
     expect(resolveInitialTheme('dark')).toBe('dark');
     expect(resolveInitialTheme('light')).toBe('light');
   });

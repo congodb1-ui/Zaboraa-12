@@ -1261,7 +1261,7 @@ function generateNC2Body(route) {
           <li><strong>Stage 02 — NC2 Cluster Sizing:</strong> Size the Nutanix NC2 bare-metal node count across Azure AN36, AN36P, AN64, and AN100 hardware profiles using CPU, RAM, and storage projections. Account for Distributed Storage Fabric (DSF) RF2 or RF3 redundancy overhead, N+1 failover headroom, and multi-year growth.</li>
           <li><strong>Stage 03 — Nutanix Move Migration:</strong> Use Nutanix Move to replicate VMs asynchronously from VMware vSphere to Nutanix AHV. Pre-seed initial data transfers over ExpressRoute, automate VirtIO driver injection and SCSI controller translation, and execute cutover inside a bounded maintenance window with minimal disruption.</li>
           <li><strong>Stage 04 — NSX-T / VNet Integration:</strong> Connect migrated NC2 workloads to Azure VNet using VNet peering or ExpressRoute gateways. Align Nutanix Flow Virtual Networking overlays with Azure Route Server and enterprise security group enforcement.</li>
-          <li><strong>Stage 05 — DR Validation:</strong> Configure SRM or Zerto (alongside Nutanix Leap orchestration) for NC2 workloads. Execute non-disruptive test failovers, verify DNS and IP orchestration, and certify SLA compliance achieving RPO 5–15 min / RTO 1–2 hr.</li>
+          <li><strong>Stage 05 — DR Validation:</strong> Configure Nutanix Leap or Zerto orchestration for NC2 workloads. Execute non-disruptive test failovers, verify DNS and IP orchestration, and certify SLA compliance achieving RPO 5–15 min / RTO 1–2 hr.</li>
         </ol>
       </section>
 

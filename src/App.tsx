@@ -88,7 +88,7 @@ export const PublicLayout: React.FC = () => {
       data-ui-pattern={siteConfig.adminSettings?.backgroundPattern || 'tech-grid'}
       className={`min-h-screen ${
         theme === 'dark' ? 'bg-slate-950 text-slate-100' : 'bg-slate-50 text-slate-900'
-      } theme-root flex flex-col font-sans selection:bg-cyan-500/30 selection:text-cyan-200 relative`}
+      } theme-root flex flex-col font-sans selection:bg-blue-500/20 selection:text-blue-900 dark:selection:bg-cyan-500/30 dark:selection:text-cyan-200 relative`}
     >
 
 
@@ -131,11 +131,11 @@ export const PublicLayout: React.FC = () => {
       <div className="fixed bottom-5 right-5 z-40 flex items-center gap-2">
         <button
           onClick={toggleTheme}
-          className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 shadow-2xl backdrop-blur-md transition-all hover:scale-105 cursor-pointer"
+          className="flex items-center justify-center w-10 h-10 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-700 text-slate-200 shadow-lg backdrop-blur-md transition-all hover:scale-105 cursor-pointer"
           title={theme === 'dark' ? 'Switch to High-Contrast Light Mode' : 'Switch to Dark Mode'}
           aria-label="Toggle theme mode"
         >
-          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-cyan-400" />}
+          {theme === 'dark' ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-blue-600" />}
         </button>
 
         {/* Admin-Only Floating Customizer Control */}
@@ -194,7 +194,7 @@ const RequireAdmin: React.FC<{ children: React.ReactNode }> = ({ children }) => 
   const { isAdmin, isOfflineAdminSession, loading } = useAuth();
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-400 text-sm">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 dark:bg-slate-950 dark:text-slate-400 text-sm">
         Verifying access…
       </div>
     );
@@ -213,7 +213,7 @@ export default function App() {
               <ScrollToTop />
               <Suspense
                 fallback={
-                  <div className="min-h-screen flex items-center justify-center bg-slate-950 text-slate-400 text-sm font-mono">
+                  <div className="min-h-screen flex items-center justify-center bg-slate-50 text-slate-600 dark:bg-slate-950 dark:text-slate-400 text-sm font-mono">
                     Loading module…
                   </div>
                 }

@@ -1,5 +1,6 @@
 import React, { useEffect, Suspense, lazy } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Outlet, Navigate } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import { CustomizationProvider, useCustomization } from './context/CustomizationContext';
 import { AuthProvider, useAuth } from './context/AuthContext';
 import { WorkspaceProvider } from './context/WorkspaceContext';
@@ -260,6 +261,7 @@ export default function App() {
           </CustomizationProvider>
         </WorkspaceProvider>
       </AuthProvider>
+      <SpeedInsights />
     </AuthErrorBoundary>
   );
 }
